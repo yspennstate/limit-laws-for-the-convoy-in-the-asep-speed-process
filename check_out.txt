@@ -1,0 +1,26 @@
+Test 1: E q^{-kN_n}
+  q=0.5 x=0.3 k=1 n=12: chain 3.313960566  formula 3.313960566
+  q=0.5 x=0.3 k=2 n=12: chain 60.79827257  formula 60.79827257
+  q=0.5 x=0.3 k=3 n=12: chain 8461.289995  formula 8461.289995
+  q=0.3 x=0.45 k=4 n=12: chain 5.018428555e+17  formula 5.018428555e+17
+  q=0.8 x=0.5 k=5 n=12: chain 5.227016236  formula 5.227016236
+  q=0.6 x=0.2 k=2 n=40: chain 412.9001156  formula 412.9001156
+  largest relative difference 3.85e-15
+Test 2: E N_n / sqrt(n) in the window, c = 1/4
+  gamma=1.0: n=100: 0.21573  n=400: 0.22009  n=900: 0.22158  limit: 0.22462
+  gamma=3.0: n=100: 0.40963  n=400: 0.42356  n=900: 0.42836  limit: 0.43818
+Test 3: the identity for E[l_z(N_n) | Q_1, xi] on random paths
+  largest difference 6.31e-13
+Test 4: the law of V, c = 1/4; chain at n = 400 and 1600, extrapolated in n^(-1/2)
+  q=0.3: largest difference 3.32e-04; E q^-V 2.857143 against 2.857143; E V 0.566866, mean of pi 0.566866
+  q=0.5: largest difference 2.79e-03; E q^-V 4.000000 against 4.000000; E V 1.606695, mean of pi 1.606695
+Test 5: E N_n against sqrt(4 c n / pi) - 1/2, c = 1/4
+  q=0.3 n=100: -0.05810
+  q=0.3 n=400: -0.03148
+  q=0.3 n=900: -0.02131
+  q=0.6 n=100: -0.43958
+  q=0.6 n=400: -0.26923
+  q=0.6 n=900: -0.18761
+  q=0.8 n=100: -1.52317
+  q=0.8 n=400: -1.27998
+  q=0.8 n=900: -0.99138

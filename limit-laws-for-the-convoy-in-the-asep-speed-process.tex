@@ -1,0 +1,980 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,longtable}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise]{cleveref}
+\setlength{\emergencystretch}{1.6em}
+\hypersetup{pdftitle={Limit laws for the convoy in the ASEP speed process},
+  pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{remark}{Remark}{Remarks}
+\crefname{section}{Section}{Sections}
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\numberwithin{equation}{section}
+
+\title{\bfseries Limit laws for the convoy in the ASEP speed process}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of
+Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 24, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the speed process of the multi-species asymmetric simple exclusion process the particles that share the speed of particle $0$ form its convoy. Let
+$N_n$ be the number of its members with labels in $\{1,\dots,n\}$. Tian proved for $q=0$ that $N_n/\sqrt n$ converges to the absolute value of a normal variable and
+conjectured this for all asymmetries $q\in[0,1)$. We prove the conjecture, with all moments, also when $q$ depends on $n$ with $(1-q)\sqrt n\to\infty$. We also find
+the limit law of the difference between $N_n$ and the running maximum of the driving random walk. For fixed $q$ it is given by Jackson's $q$-Bessel function and has
+mean tending to zero, so that $\EE[N_n\mid U_0=2x-1]=\sqrt{4x(1-x)n/\pi}-\frac12+o(1)$. When $q\to1$, the difference times $1-q$ converges to the logarithm of a
+product of two independent variables. For $q=e^{-\gamma/\sqrt n}$ the limit of $N_n/\sqrt n$ is the logarithm of an affine function of an exponential functional of
+Brownian motion.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 60K35, 82C22, 60F10, 33D15.
+
+\noindent\textit{Keywords.} ASEP speed process, convoy, second class particle, $q$-series, $q$-Bessel function, exponential functional of Brownian motion.
+
+\section{Introduction}\label{sec:intro}
+
+\leavevmode\phantomsection\label{def:q}Let every site of $\mathbb Z$ carry one particle, the particle at site $i$ having label $i$ at time $0$. In the multi-species asymmetric simple exclusion process two
+neighbouring particles exchange their positions at rate $1$ if the one on the left has the smaller label, and at rate $q\in[0,1)$ otherwise. \Cref{fig:rule} shows the rule. The particle with label $j$
+has an asymptotic speed, the almost sure limit $U_j$ of its position divided by $(1-q)t$, and $U_j$ is uniformly distributed on $[-1,1]$. The family $(U_j)_{j\in\mathbb Z}$
+is the speed process, constructed for $q=0$ by Amir, Angel and Valk\'o \cite{AAV} and for $q<1$ by Aggarwal, Corwin and Ghosal \cite{ACG}. The speeds are not
+independent, and $\PP(U_0=U_1)$ is positive. Its value is $(1-q)/6$: for $q=0$ this is
+\cite[Theorem~1.7]{AAV}, and for general $q$ the speeds form a stationary state of the multi-species process
+\cite{AAV,ACG}, for which Martin \cite[Theorem~1.5]{M} computed it. \phantomsection\label{def:N}The \emph{convoy} of particle $0$ is the set $\{j:U_j=U_0\}$. It is infinite, and we study
+\[
+ N_n=\#\{j\in\{1,\dots,n\}:U_j=U_0\}.
+\]
+\begin{figure}[!htbp]
+\centering
+\input{fig_rule}
+\caption{The initial condition, with the particle of label $i$ at the site $i$, and the exchange of two neighbouring particles with labels $i<j$: at rate $1$ when the smaller label is on the left, and at rate $q$ otherwise.}
+\label{fig:rule}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:x}Throughout, $u$ is the value of $U_0$, $x=(1+u)/2$ and $c=x(1-x)$. All statements about $N_n$ given $U_0=u$ hold for almost every $u\in(-1,1)$.
+
+For $q=0$ the convoy was described by Amir, Angel and Valk\'o: given $U_0=u$, its members with positive labels form a renewal process \cite[Theorem 1.8]{AAV}. As they note, the convoy is essentially the process of second class particles of density zero seen from one of them, which Ferrari, Fontes and Kohayakawa studied \cite{FFK}. Tian
+\cite{T} treated all $q\in[0,1)$. He expressed $\EE[N_n\mid U_0=u]$ through $q$-Genocchi numbers \cite[Section 6]{T}, showed that
+$\EE[N_n\mid U_0=u]/\sqrt n$ tends to $\sqrt{4c/\pi}$ \cite[Theorem 1.9]{T}, proved for $q=0$ that $N_n/\sqrt n$ converges in law to $|\mathcal N(0,2c)|$, the absolute
+value of a centred normal variable of variance $2c$ \cite[Theorem 1.10]{T}, and conjectured the same limit for all $q\in[0,1)$ \cite[Conjecture 1.11]{T}. We prove
+this.
+
+\leavevmode\phantomsection\label{def:poch}Our first result is exact. We write $(a;q)_m=\prod_{i=0}^{m-1}(1-aq^i)$.
+
+\begin{theorem}\label{thm:moments}
+Let $0<q<1$, and let $k\ge1$ and $n\ge0$ be integers. Then
+\begin{equation}\label{eq:moments}
+ \EE\bigl[q^{-kN_n}\mid U_0=u\bigr]=\sum_{j=1}^{k}b_{k,j}\,\lambda_j^{\,n},
+\end{equation}
+where $\lambda_j=1+c\,(q^{-j/2}-q^{j/2})^2$ and
+\[
+ b_{k,j}=q^{k-j}(1-q^{2j})\,\frac{(q;q)_k\,(q;q)_{k-1}}{(q;q)_{k-j}\,(q;q)_{k+j}} .
+\]
+In particular $\EE[q^{-N_n}\mid U_0=u]=\bigl(1+c(1-q)^2/q\bigr)^n$.
+\end{theorem}
+
+So each of these moments is a combination of $k$ geometric sequences in $n$, with explicit ratios and coefficients. \Cref{fig:lambda} shows the first three ratios as functions of $q$.
+The variable $N_n$ takes the values $0,\dots,n$, so \eqref{eq:moments} for $k=1,\dots,n$ and the total mass determine its law. For $n=1$ the case $k=1$ gives
+$\PP(U_1=U_0\mid U_0=u)=(1-q)c$, whose average over $u$ is $(1-q)/6$.
+
+\begin{figure}[!htbp]
+\centering
+\input{fig_lambda}
+\caption{The ratios $\lambda_j=1+c\,(q^{-j/2}-q^{j/2})^2$ of \cref{thm:moments} for $x=\frac12$ and $j=1,2,3$. All tend to $1$ as $q\to1$.}
+\label{fig:lambda}
+\end{figure}
+
+\begin{theorem}\label{thm:fixed}
+Let $q=q_n\in[0,1)$ with $(1-q_n)\sqrt n\to\infty$; a constant $q$ is allowed. Given $U_0=u$, the process $(N_{\lfloor nt\rfloor}/\sqrt n)_{0\le t\le1}$
+converges in law, in the uniform topology, to $\bigl(\sqrt{2c}\,\max_{0\le s\le t}W_s\bigr)_{0\le t\le 1}$, where $W$ is a standard Brownian motion. In particular
+$N_n/\sqrt n$ converges to $|\mathcal N(0,2c)|$, with all moments.
+\end{theorem}
+
+For constant $q$ this is \cite[Conjecture 1.11]{T}. The condition on $q_n$ cannot be weakened: if $(1-q_n)\sqrt n$ stays bounded along a subsequence, then along a
+further subsequence $N_n/\sqrt n$ either has the other limit given by \cref{thm:window}(a), or tends to $0$, by \cref{thm:window}(b) or because
+$\EE N_n\le nc(1-q_n)/q_n$ (\cref{thm:moments} with $k=1$ and Jensen's inequality).
+
+\leavevmode\phantomsection\label{def:walk}The description of Martin and Tian (\cref{thm:martin}) produces the convoy from a random walk $(S_i)_{i\ge0}$ with independent steps, equal to $\pm1$ with
+probability $c$ each and to $0$ otherwise, and from an initial level and independent uniform variables. Put $M_n=\max_{0\le i\le n}(-S_i)$. For $q=0$ one has $N_n=M_n$. For $q>0$ the two
+differ by an amount that stays of order one, and its limit law is explicit. Let
+\begin{equation}\label{eq:Phi}
+ \Phi(z)=\sum_{m\ge0}\frac{q^{m^2}(-z)^m}{(q;q)_m^2},\qquad \nu(a)=(q;q)_\infty\frac{q^a}{(q;q)_a}\quad(a\ge0).
+\end{equation}
+Here $\Phi(z)=J^{(2)}_0(2\sqrt z;q)$ is Jackson's second $q$-Bessel function \cite[Chapter 1]{GR}, and $\nu$ is a probability distribution.
+
+\begin{theorem}\label{thm:diff}
+Let $q\in(0,1)$ be fixed and realise $N_n$ as in \cref{sec:chain}. Given $U_0=u$, the difference $N_n-M_n$ converges in law to $V-Q$, where $V$ and $Q$ are
+independent, $Q$ has the distribution $\nu$, and $V$ takes the values $0,1,2,\dots$ with
+\begin{equation}\label{eq:Vlaw}
+ \PP(V=v)=\sum_{k=0}^{v}\frac{(-1)^{v-k}\,q^{\binom{v-k}2}}{(q;q)_{v-k}\,(q;q)_k\,\Phi(-q^k)\,\Phi(-q^{k+1})}.
+\end{equation}
+Moreover $\sup_n\EE q^{-(N_n-M_n)}<\infty$, $\EE q^{-V}=2/(1-q)$, and
+\begin{equation}\label{eq:EV}
+ \EE V=\EE Q=\sum_{j\ge1}\frac{q^j}{1-q^j}.
+\end{equation}
+\end{theorem}
+
+The limit does not depend on $u$. Since $\Phi(-1)=1/(q;q)_\infty$, for instance $\PP(V=0)=(q;q)_\infty/\Phi(-q)$, which differs from $\PP(Q=0)=(q;q)_\infty$: the two
+variables have different laws and the same mean. So $\EE[N_n-M_n]\to0$, and this gives the second term of the mean.
+
+\begin{corollary}\label{cor:mean}
+For every $q\in[0,1)$,
+\[
+ \EE[N_n\mid U_0=u]=\sqrt{\frac{4cn}{\pi}}-\frac12+o(1).
+\]
+\end{corollary}
+
+The first term is Tian's \cite[Theorem 1.9]{T}.
+
+When $q$ tends to $1$ the difference is of order $(1-q)^{-1}$, and after this normalisation the limit no longer involves $q$.
+
+\begin{theorem}\label{thm:one}
+Let $q=q_n\to1$ with $(1-q_n)\sqrt n\to\infty$, let $U_0=u$ be given and realise $N_n$ as in \cref{sec:chain}. Then in law
+\[
+ (1-q_n)\,(N_n-M_n)\to\log(XY),
+\]
+where \phantomsection\label{def:X}$X>0$ and $Y$ are independent, $Y$ is exponential of mean $1$, and $\EE e^{-sX}=I_0(2\sqrt s)^{-2}$ for $s\ge0$, with
+\phantomsection\label{def:I0}$I_0(y)=\sum_{m\ge0}(y/2)^{2m}/m!^2$ the modified Bessel function.
+\end{theorem}
+
+This is the limit that \cref{thm:diff} suggests if one lets $q\to1$ after $n\to\infty$; here the two limits are taken together.
+
+\begin{theorem}\label{thm:window}
+Let $B$ be a standard Brownian motion and let $Y$ be an exponential variable of mean $1$, independent of $B$. Let $U_0=u$ be given.
+\begin{itemize}
+\item[(a)] If $-\sqrt n\log q_n\to\gamma\in(0,\infty)$, then in law
+\[
+ \Bigl(\frac{N_{\lfloor nt\rfloor}}{\sqrt n}\Bigr)_{0\le t\le1}\to
+ \Bigl(\frac1\gamma\log\Bigl(1+Y\int_0^{c\gamma^2t}e^{\sqrt2B_s}\,ds\Bigr)\Bigr)_{0\le t\le1},
+\]
+and all moments converge.
+\item[(b)] If $(1-q_n)\sqrt n\to0$ and $(1-q_n)n\to\infty$, then $\bigl(N_{\lfloor nt\rfloor}/((1-q_n)n)\bigr)_{0\le t\le1}$ converges in law to $(cYt)_{0\le t\le1}$.
+\end{itemize}
+\end{theorem}
+
+For the mean in the regime (a), Tian obtained the limit of $\EE N_n/\sqrt n$ in terms of a pair of variables with an explicit joint density \cite[Theorem 1.12]{T}.
+\Cref{thm:window} identifies the limit law. \Cref{fig:regimes} puts the limits side by side.
+
+\begin{figure}[!htbp]
+\centering
+\input{fig_regimes}
+\caption{The limits of \cref{thm:fixed,thm:diff,thm:one,thm:window} according to the size of $1-q$ (schematic, not to scale). Above the axis, the number $N_n$ of members; below it, the difference of $N_n$ from $M_n$.}
+\label{fig:regimes}
+\end{figure}
+
+The number $N_n$ is of order $\sqrt n$ for constant $q$, and the probability that it is of order $n$ is exponentially small, with a rate that again does not involve $q$.
+
+\begin{corollary}\label{cor:ld}
+\phantomsection\label{nt:ld}Let $q\in[0,1)$ be fixed, let $\theta\in\mathbb R$ and put $\theta^+=\max(\theta,0)$. Then
+\[
+ \lim_{n\to\infty}\frac1n\log\EE\bigl[e^{\theta N_n}\mid U_0=u\bigr]=\Lambda(\theta)=\log\bigl(1+4c\sinh^2(\theta^+/2)\bigr).
+\]
+Given $U_0=u$, the variables $N_n/n$ satisfy a large deviation principle with speed $n$ and rate function $I(v)=\sup_\theta(\theta v-\Lambda(\theta))$, which is
+$+\infty$ for $v<0$ and for $v>1$.
+\end{corollary}
+
+All proofs use one description of the convoy, recalled in \cref{sec:chain}, in which the members appear as marked times of a Markov chain $Q$ on
+$\{0,1,2,\dots\}$. The chain moves like a lazy symmetric random walk, except that at level $a$ a downward step is replaced, with probability $q^a$, by a mark. For
+$q=0$ this is the walk reflected at $0$, as in Skorokhod's reflection problem. Tian analyses the chain through Askey--Wilson polynomials with parameters $(1,0,0,0)$;
+we do not need them. The main tool is \cref{prop:identity}: given the walk, the expectation of $\prod_{i<N_n}(1+zq^{-i})$ is a product over the downward steps of the
+walk. It gives \cref{thm:window}, and \cref{thm:fixed} when $q_n\to1$, through the first two moments of $q^{-N_n}$ (\cref{sec:fixed,sec:window}), and \cref{thm:diff} through the values
+$z=-q^{k}$, after the walk has been split at its minimum (\cref{sec:diff}, which also proves \cref{cor:mean}). The same identity and the same splitting give \cref{thm:one}
+(\cref{sec:one}). \Cref{thm:moments} comes from the fact that the powers $q^{ja}$ of the level span spaces
+that are invariant under the transfer operator (\cref{sec:moments}).
+
+The picture behind \cref{thm:fixed,thm:diff} is simple. A member of the convoy appears where the walk steps down while the chain is low, and otherwise the chain
+follows the walk. So the chain stays close to the walk reflected at its running minimum, which is $S_n+M_n$, and the number of members follows $M_n$. What remains,
+$Q_1+N_n-M_n$, is the height that the chain keeps above the reflected walk.
+
+\section{The chain and an identity}\label{sec:chain}
+
+The following description is due to Martin \cite{M}; in this form it is \cite[Theorem 2.5 and (2.7)]{T}. Here $\nu$ is as in \eqref{eq:Phi}, with $0^0=1$, so that it is
+the point mass at $0$ when $q=0$.
+
+\begin{theorem}[Martin, Tian]\label{thm:martin}
+Let $(Q_i)_{i\ge1}$ be the Markov chain on $\{0,1,2,\dots\}$ with $Q_1$ distributed as $\nu$ and the following steps, where each time $i$ is either marked or not. From
+$Q_i=a$ the chain goes to $a+1$ with probability $c$, stays at $a$ and $i$ is not marked with probability $1-2c$, stays at $a$ and $i$ is marked with probability $cq^a$,
+and goes to $a-1$ with probability $c(1-q^a)$. Given $U_0=u$, the set $\{j\ge1:U_j=U_0\}$ has the law of the set of marked times.
+\end{theorem}
+
+\Cref{fig:chain} draws these steps: at level $a$ a mark takes the share $q^a$ of the downward moves.
+
+\begin{figure}[t]
+\centering
+\input{fig_chain}
+\caption{The steps of the chain of \cref{thm:martin} from a level $a\ge1$ and from the level $0$. A mark is a step that leaves the level unchanged and puts the time into the convoy. At the level $0$ there is no downward move.}
+\label{fig:chain}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:xi}We realise the chain as follows. Let $\xi_1,\xi_2,\dots$ be independent with $\PP(\xi_i=1)=\PP(\xi_i=-1)=c$ and $\PP(\xi_i=0)=1-2c$, let $\eta_1,\eta_2,\dots$ be
+independent and uniform on $(0,1)$, and let $Q_1$ be distributed as $\nu$, all independent. Mark the time $i$ if $\xi_i=-1$ and $\eta_i\le q^{Q_i}$; put
+$Q_{i+1}=Q_i$ if $i$ is marked and $Q_{i+1}=Q_i+\xi_i$ otherwise. This chain has the transition probabilities of \cref{thm:martin}; it is the coupling of
+\cite[Section 3.1]{T}. Let $S_n=\xi_1+\dots+\xi_n$, and let $N_n$ be the number of marked times up to $n$. Every step satisfies
+$Q_{i+1}=Q_i+\xi_i+\one\{i\text{ is marked}\}$, hence
+\begin{equation}\label{eq:balance}
+ Q_{n+1}=Q_1+S_n+N_n ,
+\end{equation}
+which is \cite[Lemma 3.3]{T}. By \cref{thm:martin} it is enough to prove the statements of \cref{sec:intro} for this $N_n$, and we do so for every $x\in(0,1)$. The
+same construction with $Q_1$ replaced by a fixed level $a\ge0$ will also be used. \Cref{fig:path} shows a sample path.
+
+\begin{figure}[t]
+\centering
+\input{fig_path}
+\caption{One path of the chain for $q=0.6$, $x=\frac12$ and $n=80$. The line is the level $Q_i$; a dot shows a marked time $i$, a member of the convoy. Each
+mark stands where the walk would have stepped down.}
+\label{fig:path}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:ell}For real $z$ and an integer $m\ge0$ put $\ell_z(m)=\prod_{i=0}^{m-1}(1+zq^{-i})$.
+
+\begin{proposition}\label{prop:identity}
+Let $0<q<1$, $n\ge0$, and let $z$ be a function of $Q_1$ and $\xi=(\xi_i)_{i\ge1}$. Then
+\begin{equation}\label{eq:identity}
+ \EE\bigl[\ell_z(N_n)\bigm|Q_1,\xi\bigr]=\prod_{j\le n,\ \xi_j=-1}\bigl(1+z\,q^{Q_1+S_{j-1}}\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Condition on $Q_1$, $\xi$ and $\eta_1,\dots,\eta_{n-1}$. Then $\ell_z(N_n)$ equals $\ell_z(N_{n-1})$ if the time $n$ is not marked and
+$\ell_z(N_{n-1})(1+zq^{-N_{n-1}})$ if it is. A mark is possible only if $\xi_n=-1$, and then it has probability $q^{Q_n}$, where
+$Q_n=Q_1+S_{n-1}+N_{n-1}$ by \eqref{eq:balance}. So the conditional expectation of $\ell_z(N_n)$ is
+$\ell_z(N_{n-1})\bigl(1+zq^{Q_1+S_{n-1}}\one\{\xi_n=-1\}\bigr)$. The last factor does not involve $\eta$, and induction on $n$ gives \eqref{eq:identity}.
+\end{proof}
+
+\Cref{fig:identity} shows the factors of \eqref{eq:identity} on a short path.
+
+\begin{figure}[!htbp]
+\centering
+\input{fig_identity}
+\caption{A path of $Q_1+S_j$ with $Q_1=2$ and twelve steps. By \cref{prop:identity}, given this path the expectation of $\ell_z(N_{12})$ is the product of the factors written at the downward steps (thick), here $(1+zq)^2(1+zq^2)^2(1+zq^3)^2$.}
+\label{fig:identity}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:h}We use the first two orders in $z$. Put $h_j=q^{Q_1+S_{j-1}}\one\{\xi_j=-1\}$, $H_n=h_1+\dots+h_n$, $\delta=(1-q)/q$ and $X_n=q^{-N_n}$.
+
+\begin{corollary}\label{cor:var}
+We have $\EE[X_n\mid Q_1,\xi]=1+\delta H_n$ and $\operatorname{Var}(X_n\mid Q_1,\xi)\le\delta^2H_n+\delta^3H_n^2/2\le\frac\delta2(1+\delta H_n)^2$.
+\end{corollary}
+
+\begin{proof}
+The coefficient of $z$ in $\ell_z(m)$ is $\sum_{i<m}q^{-i}=(q^{-m}-1)/\delta$, and the coefficient of $z^2$ is $\sum_{i<l<m}q^{-i-l}$, which equals
+$(q^{-m}-1)(q^{-m}-q^{-1})/\bigl(\delta^2(1+q^{-1})\bigr)$. Comparing coefficients in \eqref{eq:identity} gives $\EE[X_n\mid Q_1,\xi]=1+\delta H_n$ and
+\[
+ \EE\bigl[(X_n-1)(X_n-q^{-1})\bigm|Q_1,\xi\bigr]=\delta^2(1+q^{-1})\,\frac{H_n^2-\sum_{j\le n}h_j^2}{2}.
+\]
+As $1+q^{-1}=2+\delta$, the two identities give
+$\operatorname{Var}(X_n\mid Q_1,\xi)=\delta^2H_n+\delta^3H_n^2/2-\delta^2(1+\delta/2)\sum_{j\le n}h_j^2$.
+\end{proof}
+
+\section{The exact moments}\label{sec:moments}
+
+The moments come from a transfer operator which counts the marks and which maps polynomials in $q^a$ to polynomials in $q^a$.
+
+\begin{proof}[Proof of \cref{thm:moments}]
+\leavevmode\phantomsection\label{def:T}For $z>0$ and a bounded function $f$ on $\{0,1,\dots\}$ let $(Tf)(a)=\EE[z^{\one\{1\text{ is marked}\}}f(Q_2)\mid Q_1=a]$, that is,
+\[
+ (Tf)(a)=cf(a+1)+(1-2c+czq^a)f(a)+c(1-q^a)f(a-1),
+\]
+where the last term is absent for $a=0$. By the Markov property $\EE z^{N_n}=\sum_a\nu(a)(T^n1)(a)$. The measure $\mu(a)=1/(q;q)_a$ satisfies
+$\mu(a)=\mu(a+1)(1-q^{a+1})$, so $T$ is symmetric with respect to $\mu$. Put $f_j(a)=q^{ja}$. Since $\nu(a)=(q;q)_\infty\mu(a)f_1(a)$, and since $f_1$ is
+$\mu$-summable and $T^n1$ is bounded,
+\begin{equation}\label{eq:sym}
+ \EE z^{N_n}=(q;q)_\infty\sum_{a\ge0}\mu(a)\,(T^nf_1)(a).
+\end{equation}
+Now take $z=q^{-k}$. For $j\ge1$, collecting the powers $q^{ja}$ and $q^{(j+1)a}$ in $(Tf_j)(a)$ (the last term of $T$ vanishes at $a=0$ by itself) gives
+\begin{equation}\label{eq:triangular}
+ Tf_j=\lambda_jf_j+c\,(q^{-k}-q^{-j})\,f_{j+1};
+\end{equation}
+for $z=1$ this is the recursion of \cite[Lemma 6.2]{T}. Hence the span of $f_1,\dots,f_k$ is invariant, and $T$ is triangular on it with the distinct diagonal entries
+$\lambda_1<\dots<\lambda_k$. \phantomsection\label{def:e}Let $e_j=\sum_{m=j}^k\beta_{j,m}f_m$ with $\beta_{j,j}=1$ be the eigenfunction for $\lambda_j$, and write
+$f_1=\sum_{j=1}^k\alpha_je_j$. By \eqref{eq:sym},
+\[
+ \EE q^{-kN_n}=\sum_{j=1}^k\alpha_j\rho_j\,\lambda_j^{\,n},\qquad\rho_j=(q;q)_\infty\sum_{a\ge0}\mu(a)e_j(a).
+\]
+We have to show that $\alpha_j\rho_j=b_{k,j}$. Put $d=k-j$ and note that
+\begin{equation}\label{eq:diff}
+ \lambda_j-\lambda_m=c\,(q^{-j}-q^{-m})(1-q^{j+m}).
+\end{equation}
+Comparing the coefficients of $f_m$ in $Te_j=\lambda_je_j$ gives $\beta_{j,m}(\lambda_j-\lambda_m)=\beta_{j,m-1}\,c\,(q^{-k}-q^{-(m-1)})$ for $j<m\le k$. With
+\eqref{eq:diff} this yields, for $0\le r\le d$,
+\[
+ \beta_{j,j+r}=\frac{(q^{-d};q)_r}{(q;q)_r\,(q^{2j+1};q)_r}\,q^r .
+\]
+By the $q$-binomial theorem $\sum_a\mu(a)q^{ma}=1/(q^m;q)_\infty$, so that $(q;q)_\infty\sum_a\mu(a)f_m(a)=(q;q)_{m-1}$. Since
+$(q;q)_{j+r-1}=(q;q)_{j-1}(q^j;q)_r$,
+\[
+ \rho_j=(q;q)_{j-1}\sum_{r=0}^{d}\frac{(q^{-d};q)_r\,(q^j;q)_r}{(q;q)_r\,(q^{2j+1};q)_r}\,q^r
+ =(q;q)_{j-1}\,q^{jd}\,\frac{(q^{j+1};q)_d}{(q^{2j+1};q)_d},
+\]
+the last step being the $q$-Chu--Vandermonde sum \cite[Chapter 1]{GR}. It remains to find $\alpha_j$. Write $f_m=\sum_{j=m}^k\kappa_{m,j}e_j$ with $\kappa_{j,j}=1$.
+Applying $T$ to both sides and using \eqref{eq:triangular} gives $\kappa_{m,j}(\lambda_j-\lambda_m)=c\,(q^{-k}-q^{-m})\kappa_{m+1,j}$ for $m<j$. Therefore
+\[
+ \alpha_j=\kappa_{1,j}=\prod_{m=1}^{j-1}\frac{q^{\,j-k}(1-q^{k-m})}{(1-q^{j-m})(1-q^{j+m})}
+ =q^{-(j-1)d}\,\frac{(q;q)_{k-1}\,(q;q)_j}{(q;q)_{d}\,(q;q)_{j-1}\,(q;q)_{2j-1}} .
+\]
+Finally we have
+\[
+ (q^{j+1};q)_d=\frac{(q;q)_k}{(q;q)_j},\qquad(q^{2j+1};q)_d=\frac{(q;q)_{k+j}}{(q;q)_{2j}},
+\]
+and with these the product of the two formulas is $\alpha_j\rho_j=b_{k,j}$.
+\end{proof}
+
+\Cref{fig:moments} compares the formula with the chain.
+
+\begin{figure}[t]
+\centering
+\input{fig_moments}
+\caption{$\log\EE[q^{-kN_n}\mid U_0=u]$ for $q=\frac12$, $x=\frac12$ and $k=1,2,3$: the right side of \eqref{eq:moments} (lines) and the same expectation computed from the chain step by step (circles). The two agree to rounding error.}
+\label{fig:moments}
+\end{figure}
+
+\section{Fixed asymmetry}\label{sec:fixed}
+
+\leavevmode\phantomsection\label{def:HK}Let $M_n=\max_{0\le i\le n}(-S_i)$, and for an integer $K\ge1$ let $D^K_n=\#\{i\le n:\xi_i=-1,\ \eta_i\le q^K\}$, a binomial variable with parameters $n$ and $cq^K$.
+
+\begin{lemma}\label{lem:compare}
+For all $n\ge0$ and $K\ge1$,
+\[
+ M_n-Q_1\le N_n\le M_n+K-1+D^K_n ,
+\]
+also when the chain is started at a fixed level $Q_1=a$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:balance} and $Q_{i+1}\ge0$ we have $N_i\ge-Q_1-S_i$ for every $i$. Since $N$ is non-decreasing, $N_n\ge M_n-Q_1$. For the upper bound suppose first
+that there is a marked time $i\le n$ with $Q_i\le K-1$, and let $i$ be the last one. Then $Q_{i+1}=Q_i$, and \eqref{eq:balance} gives
+$N_i=Q_{i+1}-Q_1-S_i\le K-1+M_n$. Every marked time $j$ in $(i,n]$ has $Q_j\ge K$, hence $\eta_j\le q^K$, and is counted by $D^K_n$. If there is no such $i$, every
+marked time up to $n$ is counted by $D^K_n$.
+\end{proof}
+
+\Cref{fig:compare} shows the two bounds on one path.
+
+\begin{figure}[!htbp]
+\centering
+\input{fig_compare}
+\caption{The bounds of \cref{lem:compare} on one path for $q=0.6$, $x=\frac12$, $K=4$ and $n=200$: the number $N_i$ of members (thick), $M_i-Q_1$ (dashed) and $M_i+K-1+D^K_i$ (dotted). Here $Q_1=1$.}
+\label{fig:compare}
+\end{figure}
+
+\begin{remark}\label{rem:tasep}
+If $q=0$ then $Q_1=0$, and $D^1_n=0$ almost surely. So $N_n=M_n$: given $U_0=u$, the number of convoy members of the totally asymmetric process with labels in
+$\{1,\dots,n\}$ has, for every $n$, exactly the law of $\max_{0\le i\le n}S_i$. This agrees with the renewal description of \cite[Theorem 1.8]{AAV} and gives
+\cite[Theorem 1.10]{T}.
+\end{remark}
+
+\Cref{fig:reflect} shows the equality $N_n=M_n$ for $q=0$ on one path.
+
+\begin{figure}[!htbp]
+\centering
+\input{fig_reflect}
+\caption{One path for $q=0$, $x=\frac12$ and $n=60$: the walk $S_i$ (solid), its running minimum $-M_i$ (dashed) and the marked times (dots). A mark is a step to a new minimum of the walk, so $N_n=M_n$.}
+\label{fig:reflect}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:eps}In what follows $q$ may depend on $n$. When $q\to1$ we write $\varepsilon=-\log q$ and $w_0=q^{Q_1}/(1-q)$. The $q$-binomial theorem gives
+$\EE q^{kQ_1}=(q;q)_k$ \cite[Lemma 6.2]{T}. So $\EE w_0^k=\prod_{i=1}^k(1-q^i)/(1-q)$ tends to $k!$, and hence $w_0$ converges in law to an exponential variable $Y$ of
+mean $1$. Note that
+\begin{equation}\label{eq:H}
+ \delta H_m=\frac{(1-q)^2}{q}\,w_0\sum_{j\le m}e^{-\varepsilon S_{j-1}}\one\{\xi_j=-1\},
+\end{equation}
+and that by \cref{cor:var}, for any choice of $m=m_n$,
+\begin{equation}\label{eq:conc}
+ \frac{q^{-N_m}}{1+\delta H_m}\to1,\qquad\text{hence}\qquad\varepsilon N_m-\log(1+\delta H_m)\to0,
+\end{equation}
+in probability as $q\to1$.
+
+\begin{proof}[Proof of \cref{thm:fixed}]
+It is enough to treat separately the case where $q_n$ stays below some $\bar q<1$ and the case $q_n\to1$. In both we show that
+$\max_{m\le n}|N_m-M_m|/\sqrt n\to0$ in probability; the variables $\xi_i$ have mean $0$ and variance $2c$, so the claim then follows from Donsker's theorem and the
+symmetry of $\xi_i$.
+
+Let first $q_n\le\bar q$, and let $K=\lceil 2\log n/(1-q_n)\rceil$, $n\ge2$. Since $q\le e^{-(1-q)}$ we have $q_n^{K}\le n^{-2}$, so
+$\PP(D^K_n\ne0)\le ncq_n^K\le c/n$. Since $\nu(a)\le q^a$ we also have $\PP(Q_1\ge K)\le q_n^K/(1-q_n)$, which tends to $0$. On the event $\{D_n^K=0,\ Q_1<K\}$,
+\cref{lem:compare} gives $|N_m-M_m|\le K$ for all $m\le n$, and $K=o(\sqrt n)$.
+
+Let now $q_n\to1$ and put $a_n=\varepsilon\sqrt n$; then $a_n\ge(1-q_n)\sqrt n\to\infty$. Fix $t\in(0,1]$ and let $m=\lfloor nt\rfloor$. Bounding every term of
+\eqref{eq:H} by $e^{\varepsilon M_m}$ we get
+\[
+ \log(1+\delta H_m)\le\varepsilon M_m+\log\bigl(1+(1-q)^2n\,w_0/q\bigr)\le\varepsilon M_m+\log\bigl(1+a_n^2w_0/q\bigr).
+\]
+For the other direction let $\varrho>0$. By the tightness of the paths of $S$ there is $\kappa\in(0,t/2)$ such that, with probability at least $1-\varrho$,
+$|S_i-S_{i'}|\le\varrho\sqrt n$ whenever $|i-i'|\le\kappa n$. There is then an interval of length $\kappa n$ next to a maximiser of $-S$ on $\{0,\dots,m\}$, contained in
+$[0,m]$, on which $-S_i\ge M_m-\varrho\sqrt n$; and with probability tending to $1$ every interval of length $\kappa n$ in $[0,n]$ contains at least $c\kappa n/2$ times $j$
+with $\xi_j=-1$. Hence, with probability at least $1-\varrho+o(1)$,
+\[
+ \log(1+\delta H_m)\ge\log\Bigl(\frac{(1-q)^2}{q}\,w_0\,\frac{c\kappa n}{2}\,e^{\varepsilon(M_m-\varrho\sqrt n)}\Bigr)
+ \ge\varepsilon M_m-\varrho a_n+\log\frac{c\kappa w_0}{2q},
+\]
+because $(1-q)^2n\ge1$ for large $n$. Since $w_0$ converges in law to a positive variable, the two bounds and \eqref{eq:conc} give
+$\varepsilon(N_m-M_m)/a_n\to0$ in probability, that is, $(N_m-M_m)/\sqrt n\to0$. Both $N$ and $M$ are non-decreasing and the limit of $M_{\lfloor nt\rfloor}/\sqrt n$
+is continuous, so the convergence is uniform in $m\le n$.
+
+It remains to bound the moments. There is nothing to add for $q_n=0$. Otherwise \cref{cor:var} gives
+$\EE[q^{-(N_n-M_n)}\mid Q_1,\xi]=q^{M_n}(1+\delta H_n)$. Here $M_n+S_{j-1}\ge0$ and $\EE q^{Q_1}=1-q$, so
+$\EE q^{-(N_n-M_n)}\le1+n(1-q)^2/q$, and therefore $\PP(N_n-M_n\ge y\sqrt n)\le q^{y\sqrt n}\bigl(1+n(1-q)^2/q\bigr)$. It follows that
+$\EE\bigl((N_n-M_n)^+/\sqrt n\bigr)^p\to0$ for every $p>0$. By Doob's inequality $\EE M_n^p=O(n^{p/2})$, and $0\le N_n\le M_n+(N_n-M_n)^+$.
+\end{proof}
+
+\Cref{fig:walk} shows how closely the two sides of this comparison follow each other on one path. \Cref{fig:paths} shows five paths of $N$ on the scale of \cref{thm:fixed}.
+
+\begin{figure}[t]
+\centering
+\input{fig_walk}
+\caption{One path for $q=0.6$, $x=\frac12$ and $n=200$. Above: the level $Q_{i+1}$ (thick) and the walk reflected at its running minimum, $S_i+M_i$ (thin). Below: the number $N_i$ of members (thick) and the running maximum $M_i$ of $-S$ (thin). By \cref{thm:diff} the difference $N_i-M_i$ is of order one in law while both terms grow like $\sqrt i$.}
+\label{fig:walk}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\input{fig_paths}
+\caption{Five paths of $N_{\lfloor nt\rfloor}/\sqrt n$ for $q=0.6$, $x=\frac12$ and $n=4000$ (grey), with the mean $\sqrt{4ct/\pi}$ of the limit of \cref{thm:fixed} (thick) and the $5\%$ and $95\%$ quantiles of that limit (dashed).}
+\label{fig:paths}
+\end{figure}
+
+\Cref{fig:law} compares the exact law at $n=400$ with the limit.
+
+\begin{figure}[t]
+\centering
+\input{fig_law}
+\caption{The exact law of $N_n/\sqrt n$ for $n=400$ and $x=\frac12$, computed from the chain, and the density of the limit $|\mathcal N(0,\frac12)|$. By
+\cref{thm:diff} the difference $N_n-M_n$ is of order one, so all these laws approach the limit; at $n=400$ the dependence on $q$ is still visible.}
+\label{fig:law}
+\end{figure}
+
+\section{The difference from the maximum}\label{sec:diff}
+
+\leavevmode\phantomsection\label{def:tau}In this section $q\in(0,1)$ is fixed. Let $\tau=\tau_n$ be the first time in $\{0,\dots,n\}$ at which $S$ attains its minimum over $\{0,\dots,n\}$, so that
+$M_n=-S_\tau$, and put
+\[
+ R^-_l=S_{\tau-l}-S_\tau\quad(0\le l\le\tau),\qquad R^+_l=S_{\tau+l}-S_\tau\quad(0\le l\le n-\tau).
+\]
+Since the steps of $S$ are independent and symmetric, given $\tau=t$ the paths $R^-$ and $R^+$ are independent; $R^-$ is the walk from $0$ conditioned to be positive
+at the times $1,\dots,t$, and $R^+$ is the walk from $0$ conditioned to be non-negative at the times $1,\dots,n-t$. A time $j\le n$ with $\xi_j=-1$ is either a time
+$j=\tau+l+1$ with $l\ge0$, and then $R^+_{l+1}=R^+_l-1$ and $M_n+S_{j-1}=R^+_l$, or a time $j=\tau-l+1$ with $l\ge1$, and then $R^-_l=R^-_{l-1}+1$ and
+$M_n+S_{j-1}=R^-_l$. So the numbers $q^{M_n+S_{j-1}}\one\{\xi_j=-1\}$ are the numbers $q^{R^+_l}$ at the downward steps of $R^+$ and the numbers $q^{R^-_l}$ at the
+upward steps of $R^-$.
+
+\Cref{fig:split} shows the splitting.
+
+\begin{figure}[!htbp]
+\centering
+\input{fig_split}
+\caption{A path of $S$ with $n=40$, split at the first time of its minimum, $\tau=19$. The thick steps are those with $\xi_j=-1$; after $\tau$ they are downward steps of $R^+$, and before $\tau$, read backwards, upward steps of $R^-$.}
+\label{fig:split}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:R}The limits of the two conditioned walks are the following chains, started at $0$. The chain $R^+$ goes from $w$ to $w+1$, $w$, $w-1$ with probabilities
+$c\frac{w+2}{w+1}$, $1-2c$, $c\frac{w}{w+1}$. The chain $R^-$ goes from $0$ to $1$, and from $w\ge1$ to $w+1$, $w$, $w-1$ with probabilities $c\frac{w+1}{w}$, $1-2c$,
+$c\frac{w-1}{w}$.
+
+\begin{lemma}\label{lem:env}
+\textup{(a)} $\tau_n\to\infty$ and $n-\tau_n\to\infty$ in probability. \textup{(b)} For every $L$, the law of the first $L$ steps of the walk conditioned to be
+non-negative (positive) up to time $m$ converges as $m\to\infty$ to that of the first $L$ steps of the chain $R^+$ ($R^-$). \textup{(c)} There is a constant $C$,
+depending on $q$ and $c$, such that $\EE\sum_{L<l\le m}q^{R_l}\le C/\sqrt{L+1}$ for all $m>L\ge0$, where $R$ is either of the two walks conditioned up to time $m$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:s}For $w\ge0$ let $s_m(w)=\PP(w+S_i\ge0\text{ for all }i\le m)$. By the reflection principle $s_m(w)=\PP(-w-1\le S_m\le w)$, and
+$\PP(S_i\ge0\text{ for }i\le m,\ S_m=w)=\PP(S_m=w)-\PP(S_m=w+2)$. By Fourier inversion, the characteristic function $1-2c(1-\cos t)$ being non-negative,
+\[
+ s_m(w)\le\frac{C(w+1)}{\sqrt{m+1}},\qquad s_m(0)\ge\frac1{C\sqrt{m+1}},\qquad\PP(S_m=w)-\PP(S_m=w+2)\le\frac{C(w+1)}{(m+1)^{3/2}},
+\]
+and by the local limit theorem $s_m(w)/s_m(0)\to w+1$. (a) We have $\PP(\tau_n=t)=\PP(S_i>0\text{ for }1\le i\le t)\,s_{n-t}(0)$, and the first factor is
+$c\,s_{t-1}(0)$ for $t\ge1$. So $\PP(\tau_n=t)\le C'/\sqrt{(t+1)(n-t+1)}$, and each of $\PP(\tau_n\le L)$ and $\PP(n-\tau_n\le L)$ tends to $0$.
+
+(b) A path of $L$ steps that stays non-negative and ends at $w$ has, under the conditioned law, its unconditioned probability times $s_{m-L}(w)/s_m(0)$, which tends to
+the unconditioned probability times $w+1$. This is the chain $R^+$. A walk that is positive up to time $m$ first steps to $1$, and then, lowered by $1$, is a walk
+conditioned to be non-negative up to time $m-1$. This gives $R^-$.
+
+(c) For the non-negative walk, $\PP(R_l=w)=\bigl(\PP(S_l=w)-\PP(S_l=w+2)\bigr)s_{m-l}(w)/s_m(0)$, which is at most
+$C''(w+1)^2\sqrt{m+1}\,/\bigl((l+1)^{3/2}\sqrt{m-l+1}\bigr)$. Summing against $q^w$ and then over $l\in(L,m]$, separately for $l\le m/2$ and $l>m/2$, gives the bound.
+The positive walk is $1$ plus a non-negative walk.
+\end{proof}
+
+\begin{lemma}\label{lem:products}
+For all integers $k\ge0$,
+\begin{align}
+ \EE\prod_{l\ge0}\bigl(1-q^{k+R^+_l}\one\{R^+_{l+1}=R^+_l-1\}\bigr)&=\frac1{\Phi(-q^k)},\label{eq:plus}\\
+ \EE\prod_{l\ge1}\bigl(1-q^{k+R^-_l}\one\{R^-_l=R^-_{l-1}+1\}\bigr)&=\frac{(q^{k+1};q)_\infty}{\Phi(-q^{k+1})}.\label{eq:minus}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We first note that for all $z$
+\begin{equation}\label{eq:hahn}
+ \Phi(z)=(-z;q)_\infty\sum_{m\ge0}\frac{(-z)^m}{(q;q)_m^2}\qquad\text{if }|z|<1,
+\end{equation}
+the relation between the two $q$-Bessel functions of Jackson of order $0$. Indeed, writing $1/(q;q)_m=(q^{m+1};q)_\infty/(q;q)_\infty$ and expanding
+$(q^{m+1};q)_\infty$ by the $q$-binomial theorem turns the right side into
+$(q;q)_\infty^{-1}\sum_{j\ge0}(-1)^jq^{\binom{j+1}2}(-z;q)_j/(q;q)_j$; expanding $(-z;q)_j$ in powers of $z$ and summing over $j$ by the same theorem gives
+$\sum_m q^{m^2}(-z)^m/(q;q)_m^2$.
+
+Put $z=-q^k\in[-1,0)$. For \eqref{eq:plus} let $g(w)$ be the expectation of $\prod_{l\ge0}(1+zq^{R_l}\one\{R_{l+1}=R_l-1\})$ for the chain $R^+$ started at $w$, and
+let $F(w)=(w+1)g(w)$, $F(-1)=0$. The first step gives
+\begin{equation}\label{eq:rec}
+ F(w+1)=2F(w)-(1+zq^w)F(w-1)\qquad(w\ge0).
+\end{equation}
+The expected number of visits of the chain from $w$ to $v$ is $(\min(w,v)+1)(v+1)/\bigl(c(w+1)\bigr)$, so
+$0\le1-g(w)\le|z|\sum_v(\min(w,v)+1)\,vq^v/(w+1)$, which tends to $0$. So $F(w)/w\to1$, and since by \eqref{eq:rec} the differences $F(w)-F(w-1)$ converge, their
+limit is $1$. The series $f(w)=\sum_{m\ge0}(-zq)^mq^{mw}/(q;q)_m^2$ converges for $w\ge0$, satisfies the same recursion for $w\ge1$, and $f(w)=1+O(q^w)$. Hence
+$C_w=F(w)f(w-1)-F(w-1)f(w)$ satisfies $C_{w+1}=(1+zq^w)C_w$ for $w\ge1$, and $C_w\to1$. Since $F(1)=2F(0)$, this gives
+$1=F(0)\,\bigl(2f(0)-f(1)\bigr)\,(-zq;q)_\infty$. By \eqref{eq:hahn}, applied to $qz$ and $q^2z$, the product of the last two factors is $2\Phi(qz)-(1+qz)\Phi(q^2z)$, and comparing
+coefficients of $z$ shows that this is $\Phi(z)$. So $g(0)=F(0)=1/\Phi(z)$.
+
+For \eqref{eq:minus} let $g(w)$ be the expectation of $\prod_{l\ge1}(1+zq^{R_l}\one\{R_l=R_{l-1}+1\})$ for the chain $R^-$ started at $w\ge1$, and let
+$G(w)=wg(w)$, $G(0)=0$. The first step gives $(1+zq^{w+1})G(w+1)=2G(w)-G(w-1)$ for $w\ge1$. As before $g(w)\to1$, now because the expected number of visits from
+$w$ to $v$ is $\min(w,v)\,v/(cw)$, and $G(w)-G(w-1)\to1$. The series $f(w)=\sum_{m\ge0}(-z)^mq^{m(m+1)}q^{mw}/(q;q)_m^2$ satisfies the same recursion, so
+$C_w=G(w)f(w-1)-G(w-1)f(w)$ satisfies $C_{w+1}=C_w/(1+zq^{w+1})$ and tends to $1$. Since $C_1=G(1)f(0)$ and $f(0)=\Phi(qz)$, we get
+$G(1)=(-zq^2;q)_\infty/\Phi(qz)$. The expectation in \eqref{eq:minus} is that of the chain from $0$, whose first step goes to $1$; it equals
+$(1+zq)G(1)=(-zq;q)_\infty/\Phi(qz)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:diff}]
+\leavevmode\phantomsection\label{def:Wn}Start the chain at a fixed level $Q_1=a$ and put $V_n=a+N_n-M_n$, which is non-negative by \cref{lem:compare}. Apply \cref{prop:identity} with
+$z=-q^{k+M_n-a}$. On $\{M_n\ge a\}$ the product $\ell_z(N_n)$ runs through the factors $1-q^e$ with $e$ from $k+M_n-a$ down to $k-V_n+1$. It vanishes if $V_n>k$, and
+otherwise equals $(q^{k+1};q)_{M_n-a}\,(q;q)_k/(q;q)_{k-V_n}$. Hence on $\{M_n\ge a\}$
+\begin{equation}\label{eq:key}
+ \EE\Bigl[\one\{V_n\le k\}\frac{(q;q)_k}{(q;q)_{k-V_n}}\Bigm|\xi\Bigr]=
+ \frac{\prod_{j\le n}\bigl(1-q^{k+M_n+S_{j-1}}\one\{\xi_j=-1\}\bigr)}{(q^{k+1};q)_{M_n-a}} .
+\end{equation}
+As $n\to\infty$, $M_n\to\infty$. The numerator is a product over the steps of $R^-$ and $R^+$. The factors with $l\le L$ converge in law to those of the two chains by
+\cref{lem:env}(a) and (b), and the product of the others differs from $1$ by at most the sum of the corresponding $q^{R_l}$, which is small in mean for large $L$,
+uniformly in $n$, by \cref{lem:env}(c). So by \cref{lem:products} the expectation of the right side of \eqref{eq:key} tends to
+$(q^{k+1};q)_\infty^{-1}$ times the product of the right sides of \eqref{eq:plus} and \eqref{eq:minus}. Therefore
+\begin{equation}\label{eq:betak}
+ \EE\Bigl[\one\{V_n\le k\}\frac{(q;q)_k}{(q;q)_{k-V_n}}\Bigr]\to\beta_k=\frac1{\Phi(-q^k)\,\Phi(-q^{k+1})}.
+\end{equation}
+The left side is $(q;q)_k\sum_{v\le k}\PP(V_n=v)/(q;q)_{k-v}$. This is a triangular system, so by induction on $k$ each $\PP(V_n=v)$ converges, to numbers $p_v$ with
+\begin{equation}\label{eq:system}
+ \sum_{v=0}^{k}\frac{p_v}{(q;q)_{k-v}}=\frac{\beta_k}{(q;q)_k}\qquad(k\ge0).
+\end{equation}
+Next, $\EE[q^{-V_n}\mid\xi]=q^{M_n-a}+\delta\sum_{j\le n}q^{M_n+S_{j-1}}\one\{\xi_j=-1\}$ by \cref{cor:var}, and the expectation of the sum is bounded in $n$ by
+\cref{lem:env}(c). So on $\{M_n\ge a\}$ the variables $q^{-V_n}$ are bounded in mean, the laws of $V_n$ are tight, the numbers $p_v$ are the law of a variable $V$, and
+$\EE q^{-V}<\infty$. Solving \eqref{eq:system} with $\sum_k t^k/(q;q)_k=1/(t;q)_\infty$ gives
+$\sum_vp_vt^v=(t;q)_\infty\sum_k\beta_kt^k/(q;q)_k$, which is \eqref{eq:Vlaw}.
+
+The limit does not depend on $a$, and $Q_1$ is independent of $(\xi,\eta)$. So, for the chain of \cref{thm:martin}, the pair $(Q_1,\,Q_1+N_n-M_n)$ converges in law to a
+pair of independent variables with the laws $\nu$ and that of $V$, and $N_n-M_n\to V-Q$. The bound on $\EE q^{-(N_n-M_n)}$ follows in the same way, since
+$\EE[q^{-(N_n-M_n)}\mid Q_1,\xi]\le1+\delta\sum_{j\le n}q^{M_n+S_{j-1}}\one\{\xi_j=-1\}$.
+
+Finally, by \eqref{eq:betak} $\beta_k=\EE\prod_{i<V}(1-q^{k-i})$. The numbers $q^{-k}\bigl(1-\prod_{i<V}(1-q^{k-i})\bigr)$ are at most a constant times $q^{-V}$ and
+tend to $\sum_{i<V}q^{-i}=q(q^{-V}-1)/(1-q)$ as $k\to\infty$. On the other side $\Phi(-q^k)=1+q^{k+1}/(1-q)^2+O(q^{2k})$, so $q^{-k}(1-\beta_k)$ tends to
+$q(1+q)/(1-q)^2$. Hence $\EE q^{-V}=2/(1-q)$.
+
+It remains to compute $\EE V$. Note that $\PP(Q\le k)=(q^{k+1};q)_\infty$, and \phantomsection\label{def:phi}write $\varphi_k=\Phi(-q^k)$, so that $\beta_k=1/(\varphi_k\varphi_{k+1})$. Since
+$(t;q)_\infty\sum_kt^k/(q;q)_k=1$, we have $\sum_vp_vt^v=1-(t;q)_\infty\sum_k(1-\beta_k)t^k/(q;q)_k$, and the last series converges for $|t|<1/q$ because
+$1-\beta_k=O(q^k)$. Differentiating at $t=1$ gives
+\begin{equation}\label{eq:sumEV}
+ \EE V=\sum_{k\ge0}\PP(Q\le k)\,(1-\beta_k).
+\end{equation}
+Comparing coefficients shows that
+\[
+ \varphi_k-2\varphi_{k+1}+(1-q^{k+1})\,\varphi_{k+2}=0\qquad(k\ge0).
+\]
+\phantomsection\label{def:psi}Put $\sigma_m=2\sum_{j=1}^m(1-q^j)^{-1}$ and
+\[
+ \psi_k=k\varphi_k+\sum_{m\ge1}\sigma_m\frac{q^{m^2+mk}}{(q;q)_m^2}.
+\]
+On inserting $\psi$ into the recursion, the coefficient of $q^{mk}$ is $q^{m^2}(q;q)_{m-1}^{-2}\bigl(\sigma_m-\sigma_{m-1}-2(1-q^m)^{-1}\bigr)=0$, so $\psi$ is a
+second solution, and $\psi_k-k\to0$. The determinants $\Delta_k=\varphi_k\psi_{k+1}-\varphi_{k+1}\psi_k$ therefore satisfy $\Delta_k=(1-q^{k+1})\Delta_{k+1}$ and tend
+to $1$. Hence $\Delta_k=(q^{k+1};q)_\infty=\PP(Q\le k)$, that is,
+\[
+ \PP(Q\le k)\,\beta_k=\frac{\psi_{k+1}}{\varphi_{k+1}}-\frac{\psi_k}{\varphi_k},\qquad\text{so}\qquad
+ \sum_{k<K}\PP(Q\le k)\,\beta_k=K-\frac{\psi_0}{\varphi_0}+o(1).
+\]
+Now take Cauchy's identity $\sum_mz^mq^{m^2}/\bigl((q;q)_m(zq;q)_m\bigr)=1/(zq;q)_\infty$ \cite[Chapter 1]{GR}. At $z=1$ it says that
+$\varphi_0=1/(q;q)_\infty$, and its derivative there says that $\psi_0/2=\varphi_0\sum_{j\ge1}q^j/(1-q^j)$. The last sum is $\EE Q$: differentiate
+$\EE t^Q=(q;q)_\infty/(tq;q)_\infty$ at $t=1$. So $\psi_0/\varphi_0=2\,\EE Q$, while $\sum_{k<K}\PP(Q\le k)=K-\EE Q+o(1)$. By \eqref{eq:sumEV}, $\EE V=\EE Q$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:mean}]
+If $q>0$, then $N_n-M_n\ge-Q_1$ and $\sup_n\EE q^{-(N_n-M_n)}<\infty$, so these differences are uniformly integrable, and \cref{thm:diff} gives
+$\EE N_n-\EE M_n\to\EE V-\EE Q=0$. If $q=0$, then $N_n=M_n$ (\cref{rem:tasep}). By the reflection principle $\PP(M_n\ge h)=\PP(S_n\ge h)+\PP(S_n\ge h+1)$ for $h\ge1$,
+so $\EE M_n=\EE|S_n|-\frac12\PP(S_n\ne0)$. Finally $\EE|S_n|=\sqrt{4cn/\pi}+o(1)$; indeed, $\EE|S_n|$ is the integral of
+$\bigl(1-(1-2c+2c\cos t)^n\bigr)/(1-\cos t)$ over $(-\pi,\pi)$ divided by $2\pi$, and one compares the power with $e^{-cnt^2}$.
+\end{proof}
+
+\Cref{fig:meanerr} shows the convergence in \cref{cor:mean}. \Cref{fig:nuv} compares the law of $V$ with that of $Q$, and \cref{fig:diff} shows the law of $V$ for three values of $q$.
+
+\begin{figure}[!htbp]
+\centering
+\input{fig_meanerr}
+\caption{$\EE[N_n\mid U_0=u]-\sqrt{4cn/\pi}$ for $x=\frac12$ and $q=0$, $0.3$, $0.6$, computed from the chain for $10\le n\le4000$ (logarithmic scale). By \cref{cor:mean} it tends to $-\frac12$ (dotted); for $q=0.6$ it is still $-0.59$ at $n=4000$.}
+\label{fig:meanerr}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\input{fig_nuv}
+\caption{The laws of $V$ (dots, solid line) and of $Q$, which is the distribution $\nu$ (circles, dashed line), of \cref{thm:diff} for $q=0.7$. They differ, with $\PP(V=0)=0.0033$ and $\PP(Q=0)=0.0423$, and have the same mean, $4.76$.}
+\label{fig:nuv}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\input{fig_diff}
+\caption{The law of $V$ from \eqref{eq:Vlaw} (lines) for three values of $q$. The circles come from the exact law of $N_n-M_n$ for the chain started at level $0$, at $n=1600$ and $6400$,
+extrapolated in $n^{-1/2}$, with $x=\frac12$.}
+\label{fig:diff}
+\end{figure}
+
+\Cref{fig:vq} compares the law of $N_n-M_n$ at a finite time with that of $V-Q$.
+
+\begin{figure}[t]
+\centering
+\input{fig_vq}
+\caption{The law of $N_n-M_n$ at $n=1600$ with $x=\frac12$, computed from the chain with $Q_1$ distributed as $\nu$ (circles for $q=0.3$, dots for $q=0.6$), and the law of the limit $V-Q$ of \cref{thm:diff} (lines). The gap visible at $q=0.6$ comes from the finite value of $n$.}
+\label{fig:vq}
+\end{figure}
+
+\section{The difference when \texorpdfstring{$q$}{q} tends to one}\label{sec:one}
+
+\Cref{fig:one} shows the limit of \cref{thm:one} next to the laws which \cref{thm:diff} gives for $q$ nearer and nearer to $1$.
+
+\begin{figure}[t]
+\centering
+\input{fig_one}
+\caption{The density of $\log(XY)$ of \cref{thm:one} (line, from $10^6$ samples of $X$ and $Y$) and the law of $(1-q)(V-Q)$ of \cref{thm:diff}, drawn as a density on the lattice of step $1-q$, for $q=0.5$ (circles), $q=0.75$ (large dots) and $q=0.9$ (small dots), computed from \eqref{eq:Vlaw}. These are the limits as $n\to\infty$ at a fixed $q$; \cref{thm:one} lets $q\to1$ and $n\to\infty$ together.}
+\label{fig:one}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:one}]
+Let $q=q_n$ and let $\varepsilon=-\log q$ and $w_0$ be as in \cref{sec:fixed}, so that $\varepsilon\to0$ and $\varepsilon^2n\to\infty$. Start the chain at $Q_1$, distributed as
+$\nu$ and independent of $(\xi,\eta)$, and put $V_n=Q_1+N_n-M_n$, which is non-negative by \cref{lem:compare}. Fix $s>0$ and integers $k=k_n$ with
+$q^k=s\varepsilon^2(1+o(1))$, which exist because $q\to1$.
+
+\emph{An identity at finite $n$.} Apply \cref{prop:identity} with $z=-q^{k+M_n-Q_1}$. This gives $\EE[\ell_z(N_n)\mid Q_1,\xi]=P_n$, where
+\[
+ P_n=\prod_{j\le n,\ \xi_j=-1}\bigl(1-q^{k+M_n+S_{j-1}}\bigr)
+\]
+has all its factors in $[0,1]$, since $M_n\ge-S_{j-1}$. Let \phantomsection\label{def:Pin}$\Pi_n=\one\{V_n\le k\}\,(q;q)_k/(q;q)_{k-V_n}$, which lies in $[0,1]$, and
+$r_n=(q;q)_k/(q;q)_{k+M_n-Q_1}$. On the event $\{Q_1\le k+M_n\}$ the product $\ell_z(N_n)$ runs through the factors $1-q^m$ with $m$ from $k+M_n-Q_1$ down to
+$k-V_n+1$. So it vanishes if $V_n>k$, and it equals $\Pi_n/r_n$ otherwise. Hence on this event
+\begin{equation}\label{eq:finite}
+ \EE[\Pi_n\mid Q_1,\xi]=P_nr_n .
+\end{equation}
+As shown there, $w_0$ converges in law to an exponential variable $Y$ of mean $1$. Hence $\varepsilon Q_1=\log(1/\varepsilon)+O(1)$ in probability, while $\varepsilon k=2\log(1/\varepsilon)+O(1)$, and
+$\PP(Q_1\le k)\to1$. Also $r_n\to1$ in probability. Indeed, if $M_n\ge Q_1$ then $1/r_n$ is a product of factors $1-q^m$ with $m>k$, and the sum of these $q^m$ is
+at most $q^{k+1}/(1-q)=O(\varepsilon)$. If $M_n<Q_1$ then $r_n$ is a product of factors $1-q^m$ with $k+M_n-Q_1<m\le k$, and the sum of these $q^m$ is at most
+$q^{k+M_n-Q_1}/(1-q)$, which is $sq^{M_n}(1+o(1))/w_0$ and tends to $0$ because $\varepsilon M_n\to\infty$ in probability.
+
+\emph{Two variables.} \phantomsection\label{def:chi}Let $\chi_n=(1-q)q^{-V_n}$ and $\Sigma_n=\varepsilon^2\sum_{j\le n,\ \xi_j=-1}q^{M_n+S_{j-1}}$. By
+\cref{cor:var},
+\[
+ \EE[\chi_n\mid Q_1,\xi]=(1-q)\,q^{M_n-Q_1}+\frac{(1-q)^2}{q}\sum_{j\le n,\ \xi_j=-1}q^{M_n+S_{j-1}} .
+\]
+The first term is $q^{M_n}/w_0$, which tends to $0$ in probability, and the second is $\Sigma_n(1+o(1))$ with a non-random $o(1)$. We show below that $\Sigma_n$ converges in law; hence
+$\chi_n$ is tight.
+
+\emph{The left side of \eqref{eq:finite}.} Let $C>0$. On $\{\chi_n\le C\}$ we have $q^{-V_n}\le C/(1-q)$, so $V_n<k$ for large $n$, and $\Pi_n$ is the product of
+$1-q^m$ over $k-V_n<m\le k$. Each of these $q^m$ is at most $q^kq^{-V_n}=O(\varepsilon)$, and
+\[
+ \sum_{m=k-V_n+1}^{k}q^m=\frac{q^{k+1}(q^{-V_n}-1)}{1-q}=s\chi_n+o(1).
+\]
+So $\Pi_n=e^{-s\chi_n}+o(1)$ there. Since $\chi_n$ is tight, $\EE\,|\Pi_n-e^{-s\chi_n}|\to0$.
+
+\emph{The right side.} Every factor of $P_n$ is $1-y$ with $0\le y\le q^k$, so $\log P_n=-s\,\Sigma_n(1+o(1))$. Let $\tau$, $R^-$ and $R^+$ be as in \cref{sec:diff}.
+By the description given there, $\Sigma_n=\Sigma_n^++\Sigma_n^-$, where $\Sigma_n^+$ is $\varepsilon^2$ times the sum of $q^{R^+_l}$ over the downward steps of $R^+$
+and $\Sigma_n^-$ is $\varepsilon^2$ times the sum of $q^{R^-_l}$ over the upward steps of $R^-$. Given $\tau=t$ the two paths are independent, and by the bound for
+$\PP(\tau_n=t)$ in the proof of \cref{lem:env} the probability that $\min(\tau,n-\tau)\le\omega n$ is small for small $\omega>0$, uniformly in $n$. So let $\omega>0$, let
+$m=m_n\ge\omega n$, and let $R$ be either walk conditioned up to time $m$. Fix \phantomsection\label{def:Tb}$t_0>0$ and put $L=\lfloor t_0/\varepsilon^2\rfloor$, so that
+$L=o(m)$.
+
+The part of the sum after time $L$ is small. By the proof of \cref{lem:env}(c), $\PP(R_l=w)\le C'(w+1)^2\sqrt{m+1}\,/\bigl((l+1)^{3/2}\sqrt{m-l+1}\bigr)$ with $C'$
+depending only on $c$, because that bound involves the walk and not $q$. Since $\sum_w(w+1)^2q^w\le2/(1-q)^3$, this gives $\varepsilon^2\,\EE\sum_{L<l\le m}q^{R_l}\le C''/\sqrt{t_0}$.
+
+Up to time $L$ the conditioned walk may be replaced by the chain of \cref{sec:diff} with the same sign. Indeed, for the non-negative walk the density of the law
+of the first $L$ steps with respect to that of the chain $R^+$ is $s_{m-L}(w)/\bigl((w+1)s_m(0)\bigr)$, where $w$ is the level at time $L$. Under the chain
+$w=O(\sqrt L)$ in probability, and for such $w$ the density tends to $1$, since $s_k(w)=2(w+1)\,\PP(S_k=0)\,(1+o(1))$ for $w=o(\sqrt k)$ by the local limit theorem. The positive walk is $1$ plus a non-negative walk.
+
+The chain $R^+$ is the walk conditioned to stay non-negative for ever, so $(\varepsilon R^+_{\lfloor t/\varepsilon^2\rfloor})_{t\ge0}$ converges in law to
+\phantomsection\label{def:rho}$(\mathcal R_{2ct})_{t\ge0}$, where $\mathcal R$ is a Bessel process of dimension $3$ from $0$ \cite{BD}. The same holds for $R^-$, which after
+its first step is $1$ plus a copy of $R^+$. From level $w$ a downward step of $R^+$ has probability $cw/(w+1)$, and from level $w\ge1$ an upward step of $R^-$ has
+probability $c(w+1)/w$; both are $c+O(1/w)$. In the sum of $q^{R_l}$ over these steps up to time $L$, times $\varepsilon^2$, replace the indicator of the step by its
+conditional probability. The difference is a martingale with variance at most $\varepsilon^4(L+1)$, which tends to $0$. Replacing then the probability by $c$ costs at
+most $\varepsilon^2$ plus $c\,\varepsilon^2\sum_{l\le L}1/(R'_l+1)$, where $R'$ is the chain $R^+$ from $0$. Its law is
+$\PP(R'_l=w)=(w+1)\bigl(\PP(S_l=w)-\PP(S_l=w+2)\bigr)$, so $\EE\,(R'_l+1)^{-1}=\PP(S_l\in\{0,1\})\le C/\sqrt{l+1}$, and the cost is $O(\varepsilon\sqrt{t_0})$ in mean.
+For an upward step of $R^-$ the summand is taken at the level after the step, which changes it by the factor $q\to1$. So the sum up to time $L$ is
+\[
+ c\,\varepsilon^2\sum_{l\le L}q^{R_l}+o(1)=c\int_0^{t_0}e^{-\varepsilon R_{\lfloor t/\varepsilon^2\rfloor}}\,dt+o(1)\to c\int_0^{t_0}e^{-\mathcal R_{2ct}}\,dt
+\]
+in law. Letting $t_0\to\infty$ we find that both $\Sigma_n^+$ and $\Sigma_n^-$, given $\tau$ as above, converge in law to $\frac12\mathcal I$, where
+\phantomsection\label{def:kap}$\mathcal I=\int_0^\infty e^{-\mathcal R_t}\,dt$. With the independence this shows that $\Sigma_n$ converges in law to the sum of two independent
+copies of $\frac12\mathcal I$, and that
+\[
+ \EE P_n\to\bigl(\EE e^{-s\mathcal I/2}\bigr)^2 .
+\]
+
+\emph{The Bessel integral.} Let $y=2\sqrt s\,e^{-r/2}$ and $f(r)=2K_0(y)-2K_0(2\sqrt s)\,I_0(y)/I_0(2\sqrt s)$, where
+\phantomsection\label{def:K0}$K_0$ is the Macdonald function, the second solution of the equation of $I_0$. Then $f''=se^{-r}f$, $f(0)=0$ and $f'(r)\to1$ as
+$r\to\infty$. Hence $g(r)=f(r)/r$ is bounded, is smooth at $0$, satisfies $g(\infty)=1$ and solves $\frac12g''+g'/r=\frac s2e^{-r}g$. By It\^o's formula
+$g(\mathcal R_t)\exp\bigl(-\frac s2\int_0^te^{-\mathcal R_v}\,dv\bigr)$ is a bounded martingale, and $\mathcal R_t\to\infty$, so $\EE e^{-s\mathcal I/2}=g(0)=f'(0)$. By the Wronskian
+$I_0K_1+I_1K_0=1/y$, with $I_1=I_0'$ and $K_1=-K_0'$, we get $f'(0)=1/I_0(2\sqrt s)$.
+
+\emph{Conclusion.} Let $\vartheta$ be bounded and continuous. Here $P_n$ depends on $\xi$ only, $w_0$ on $Q_1$ only, $r_n\to1$, and $0\le P_nr_n\le1$ on the event of
+\eqref{eq:finite}. So \eqref{eq:finite} gives $\EE[\Pi_n\vartheta(w_0)]\to\EE\vartheta(Y)\,I_0(2\sqrt s)^{-2}$, and therefore $\EE[e^{-s\chi_n}\vartheta(w_0)]$ has the same
+limit. Hence $(\chi_n,w_0)$ converges in law to a pair $(X,Y)$ of independent variables with $\EE e^{-sX}=I_0(2\sqrt s)^{-2}$; letting $s\to\infty$ shows that
+$\PP(X=0)=0$. Finally $q^{-(N_n-M_n)}=q^{-V_n}q^{Q_1}=\chi_nw_0$, so $\varepsilon(N_n-M_n)=\log(\chi_nw_0)\to\log(XY)$ in law. As $\varepsilon/(1-q)\to1$, this
+is the theorem.
+\end{proof}
+
+\section{Weak asymmetry}\label{sec:window}
+
+\begin{proof}[Proof of \cref{thm:window}(a)]
+Here $\varepsilon\sqrt n\to\gamma$, so $(1-q)^2n/q\to\gamma^2$. By Donsker's theorem $\varepsilon S_{\lfloor ns\rfloor}$ converges in law to
+$\gamma\sqrt{2c}\,B_s$ up to a sign, where $B$ is a standard Brownian motion independent of $Q_1$, and the sum over $j$ of
+$e^{-\varepsilon S_{j-1}}(\one\{\xi_j=-1\}-c)$ is a martingale of size $O(\sqrt n)$ in probability. So \eqref{eq:H} gives
+\[
+ \delta H_{\lfloor nt\rfloor}\to Y\gamma^2c\int_0^te^{\gamma\sqrt{2c}B_s}ds\ \overset{d}{=}\ Y\int_0^{c\gamma^2t}e^{\sqrt2B_s}ds ,
+\]
+jointly in $t$. By \eqref{eq:conc}, $\varepsilon N_{\lfloor nt\rfloor}$ converges to $\log(1+Y\int_0^{c\gamma^2t}e^{\sqrt2B})$ for each finite set of times, and uniformly
+since $N$ is non-decreasing and the limit is continuous. This is the claim. By \cref{thm:moments} with $k=1$,
+$\EE e^{\varepsilon N_n}=(1+c(1-q)^2/q)^n\to e^{c\gamma^2}$, so all moments of $N_n/\sqrt n$ are bounded.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:window}(b)]
+Here $\varepsilon\sqrt n\to0$ and $(1-q)n\to\infty$. Now $\max_{i\le n}\varepsilon|S_i|\to0$ in probability, so for $m=\lfloor nt\rfloor$ with $t>0$,
+$H_m=q^{Q_1}\sum_{j\le m}q^{S_{j-1}}\one\{\xi_j=-1\}=(1-q)\,w_0\,(cm+o(n))$. Thus $H_m\to\infty$ and $\delta H_m\to0$ in probability. By \cref{cor:var} the variable
+$(q^{-N_m}-1)/(\delta H_m)$ has conditional mean $1$ and conditional variance at most $1/H_m+\delta/2$, so it tends to $1$. Hence $\varepsilon N_m=(1+o(1))\,\delta H_m$,
+and $N_m/((1-q)n)=cw_0t+o(1)$. Monotonicity gives uniformity in $t$.
+\end{proof}
+
+\begin{remark}\label{rem:checks}
+In regime (a) the $k$th moment of $e^{\varepsilon N_n}$ is $\EE q^{-kN_n}$, and \cref{thm:moments} gives its limit. So, with $s=c\gamma^2$,
+\[
+ \EE\Bigl(1+Y\int_0^{s}e^{\sqrt2B_r}dr\Bigr)^k=\sum_{j=1}^k\frac{2j\,k!\,(k-1)!}{(k-j)!\,(k+j)!}\,e^{s j^2}.
+\]
+For $k=1$ and $k=2$ a direct computation gives the same. The exponential functional in \cref{thm:window} is well studied \cite{CMY,MY}, and the mean of the limit
+in (a) is explicit: if $\zeta$ is a standard Gaussian variable and $0\le t\le1$, then
+\begin{equation}\label{eq:limitmean}
+ \EE\,\frac1\gamma\log\Bigl(1+Y\int_0^{c\gamma^2t}e^{\sqrt2B_r}\,dr\Bigr)=c\gamma t\,\EE\cosh^{-2}\bigl(\gamma\zeta\sqrt{ct/2}\bigr).
+\end{equation}
+\leavevmode\phantomsection\label{def:A}To see this, put $s=c\gamma^2t$ and $A=\frac12\int_0^se^{\sqrt2B_r}\,dr$, so that the logarithm is $\log(1+2YA)$. By Brownian scaling and Bougerol's identity
+\cite{Bou}, \cite[Theorem 3.1]{MY}, $\sinh(B_s/\sqrt2)$ has the law of $\zeta\sqrt A$, where $\zeta$ is independent of $A$. \leavevmode\phantomsection\label{def:Theta}Let $\Theta$ have the arcsine law
+and be independent of $Y$ and $B$. Then $2Y\Theta$ has the law of $\zeta^2$, and so $2YA\Theta$ has the law of $\sinh^2(B_s/\sqrt2)$. For $y\ge0$,
+\[
+ \log(1+y)=2\,\EE\Bigl[\sqrt{\frac{y\Theta}{1+y\Theta}}\,\operatorname{arsinh}\sqrt{y\Theta}\Bigr],
+\]
+since both sides are analytic for $y>-1$ and have the same power series at $0$, by $\EE\Theta^m=\binom{2m}m4^{-m}$. Take $y=2YA$. This gives
+\[
+ \EE\log(1+2YA)=2\,\EE\Bigl[\frac{B_s}{\sqrt2}\tanh\frac{B_s}{\sqrt2}\Bigr]=s\,\EE\cosh^{-2}\frac{B_s}{\sqrt2}
+\]
+by Gaussian integration by parts, which is \eqref{eq:limitmean}. At $t=1$, Parseval's identity and the Fourier transform $\pi k/\sinh(\pi k/2)$ of $\cosh^{-2}$
+turn the right side of \eqref{eq:limitmean} into $4c\gamma\int_0^\infty ye^{-c\gamma^2y^2}/\sinh(\pi y)\,dy$, and as $\gamma\to\infty$ it tends to $\sqrt{4c/\pi}$.
+The program \texttt{check.py} compares the value at $t=1$ with the means computed from the chain: for $c=1/4$ and $\gamma=1$ these are $0.2157$, $0.2201$ and $0.2216$ at
+$n=100,400,900$, and \eqref{eq:limitmean} gives $0.2246$. \Cref{fig:mean} shows the same comparison for other values of $\gamma$.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\input{fig_mean}
+\caption{The mean of $N_n/\sqrt n$ for $q=e^{-\gamma/\sqrt n}$ and $x=\frac12$. The solid line is the limit of \cref{rem:checks}; circles and dots are the exact means
+of the chain at $n=100$ and $n=900$. The dashed line is $\sqrt{4c/\pi}$, the value for constant $q$, which the limit approaches as $\gamma\to\infty$.}
+\label{fig:mean}
+\end{figure}
+
+\Cref{fig:window} shows the limit law itself.
+
+\begin{figure}[!ht]
+\centering
+\input{fig_window}
+\caption{The density of the limit in \cref{thm:window}(a) at $t=1$ for $\gamma=2$ and $x=\frac12$ (line, from $2\times10^5$ samples of $Y$ and of the integral), and the exact law of $N_n/\sqrt n$ for $q=e^{-\gamma/\sqrt n}$ at $n=100$ (circles) and $n=400$ (dots).}
+\label{fig:window}
+\end{figure}
+
+\section{Large deviations}\label{sec:ld}
+
+\begin{proof}[Proof of \cref{cor:ld}]
+Let first $\theta\ge0$ and $g(\theta)=\EE e^{\theta\xi_1}=1+4c\sinh^2(\theta/2)$. By \cref{lem:compare} and \eqref{eq:balance},
+$N_n\ge-S_n-Q_1$, so $\EE e^{\theta N_n}\ge\EE e^{-\theta Q_1}\,g(\theta)^n$. For the upper bound take $K=\lceil 2\log n/(1-q)\rceil$, let $p>1$ and $1/p+1/p'=1$.
+By \cref{lem:compare} and H\"older's inequality,
+\[
+ \EE e^{\theta N_n}\le e^{\theta K}\,\bigl(\EE e^{p\theta M_n}\bigr)^{1/p}\,\bigl(\EE e^{p'\theta D^K_n}\bigr)^{1/p'} .
+\]
+The last expectation equals $(1+cq^K(e^{p'\theta}-1))^n$ and tends to $1$. Doob's inequality for the submartingale $e^{-p\theta S_i/2}$ gives
+$\EE e^{p\theta M_n}\le4\,g(p\theta)^n$. Hence $\limsup n^{-1}\log\EE e^{\theta N_n}\le p^{-1}\log g(p\theta)$; now let $p\downarrow1$.
+
+For $\theta<0$ we have $\PP(N_n=0)\le\EE e^{\theta N_n}\le1$, and $\PP(N_n=0)$ does not decay exponentially. Indeed, if $q=0$ then $N_n=M_n$, and the probability that
+$M_n=0$ decays like a power of $n$. If $q>0$, let $h=\lceil n^{3/4}\rceil$ and consider the event that $Q_1=2h$, $\max_{i\le n}|S_i|\le h$ and $D^h_n=0$. On it no time
+up to $n$ is marked: as long as there is no mark, $Q_i=2h+S_{i-1}\ge h$, and a mark would be counted by $D^h_n$. The probability of this event is $e^{-O(n^{3/4})}$.
+
+So $\Lambda$ is the limit for every real $\theta$. It is finite and differentiable, and the large deviation principle follows from the G\"artner--Ellis theorem
+\cite[Theorem 2.3.6]{DZ}. Since $0\le\Lambda'\le1$, the rate function is infinite outside $[0,1]$.
+\end{proof}
+
+\Cref{fig:ld} shows the rate function and its approach at finite $n$. \Cref{fig:rate} shows $\frac1n\log\EE e^{\theta N_n}$ and its limit.
+
+\begin{figure}[!ht]
+\centering
+\input{fig_ld}
+\caption{The rate function $I(v)=2v\operatorname{artanh}v+\log(1-v^2)$ of \cref{cor:ld} for $x=\frac12$ (line), and $-\frac1n\log\PP(N_n\ge vn)$ for the chain with $q=\frac12$ at $n=100$ (circles) and $n=400$ (dots).}
+\label{fig:ld}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\input{fig_rate}
+\caption{$\frac1n\log\EE[e^{\theta N_n}\mid U_0=u]$ for $q=\frac12$ and $x=\frac12$, computed from the chain at $n=25$, $100$ and $400$, and the limit $\Lambda(\theta)$ of \cref{cor:ld} (thick).}
+\label{fig:rate}
+\end{figure}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item Is there a coupling that explains $\EE V=\EE Q$? Our proof is analytic: it sums a series by means of a second solution of the recursion for $\Phi(-q^k)$, and it
+matches nothing in a sample of $V$ with anything in a sample of $Q$. The two laws differ, so an explanation cannot be an identity in distribution.
+\item \Cref{thm:one} is about one time. What is the joint limit of $(1-q_n)(N_{\lfloor nt\rfloor}-M_{\lfloor nt\rfloor})$ at two values of $t$? Both limits
+contain the same $Y$, which comes from $Q_1$, and the identity \eqref{eq:identity} concerns one time only, so the proof gives the law of each
+difference and does not say how the two are joined.
+\item What is the joint limit of the numbers of convoy members with labels in $\{-n,\dots,-1\}$ and in $\{1,\dots,n\}$? \Cref{thm:martin} reads the particles to the
+right of particle $0$; for both sides one needs the chain indexed by $\mathbb Z$, which we have not used.
+\item Find a simple formula for $\PP(N_n=m\mid U_0=u)$, and derive from it, or from \cref{thm:moments}, the expression of $\EE[N_n\mid U_0=u]$ through $q$-Genocchi
+numbers reached at the end of \cite[Section 6]{T}. (In \cite[Theorem 3.14]{T} the index of $B_k$ is shifted by one; in \cite[Theorem 1.8]{T} $n$ is shifted by one and the sign is reversed.) \Cref{thm:moments} gives
+the law as the solution of a Vandermonde system with geometric nodes; inverting it gives a triple sum from which we could not read off the mean.
+\item Fix $u<u'$ and condition on $U_0=u$ and $U_1=u'$. What is the joint law of the convoys of particle $0$ and of particle $1$ to the right of
+both? The chain of \cref{thm:martin} keeps track of one value of the speed. For two values one has to go back to the queues of \cite{M} with more lines,
+and we know no chain there as simple as this one, so neither the moment formula nor the identity used here has a starting point.
+\end{enumerate}
+
+\section*{Code and data availability}
+The programs are in the repository
+\url{https://github.com/yspennstate/limit-laws-for-the-convoy-in-the-asep-speed-process}. The program \texttt{check.py} compares \cref{thm:moments}, \cref{prop:identity}, the mean in \cref{rem:checks},
+\cref{cor:mean} and the law \eqref{eq:Vlaw} with direct computations of the chain in floating point, and \texttt{make\_figures.py}, \texttt{make\_more\_figures.py} and \texttt{make\_further\_figures.py} compute the data of the figures. Math Brain, a shared memory of claims and proofs,
+is described at \url{https://github.com/yspennstate/math-brain-public}, and
+the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done with AI agents, Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory
+that Claude and Codex (OpenAI) agents have built, and working inside the Brain framework~\cite{BrainFramework}; see
+also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+Y. Shmalo holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the funding statement above.
+
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}
+\par\endgroup
+This work is part of the author's research project on AI systems proving mathematical problems. The research notes were kept in Math Brain~\cite{MathBrainPaper}, which is not
+public; a description of its method is at \url{https://github.com/yspennstate/math-brain-public}, and a map of the author's research results is at
+\url{https://yspennstate.github.io/math-brain/}. Claude models (Anthropic), mainly Claude Sonnet 5.6, wrote
+the proofs, the text and the programs, and reviewed the proofs. The results rest on the description of the convoy by Martin \cite{M} and Tian \cite{T}, and the conjecture that
+\cref{thm:fixed} proves is Tian's. The author directed the work and decides on its dissemination. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{99}
+\bibitem{ACG} A.~Aggarwal, I.~Corwin and P.~Ghosal, \emph{The ASEP speed process}, Adv. Math. 422 (2023), 109004. \url{https://doi.org/10.1016/j.aim.2023.109004}
+\bibitem{AAV} G.~Amir, O.~Angel and B.~Valk\'o, \emph{The TASEP speed process}, Ann. Probab. 39 (2011), no.~4, 1205--1242. \url{https://doi.org/10.1214/10-AOP561}
+\bibitem{BD} A.~Bryn-Jones and R.~A.~Doney, \emph{A functional limit theorem for random walk conditioned to stay non-negative}, J. London Math. Soc.
+(2) 74 (2006), no.~1, 244--258. \url{https://doi.org/10.1112/S0024610706022964}
+\bibitem{Bou} P.~Bougerol, \emph{Exemples de th\'eor\`emes locaux sur les groupes r\'esolubles}, Ann. Inst. H. Poincar\'e Sect. B 19 (1983), no.~4, 369--391.
+\url{https://www.numdam.org/item/AIHPB_1983__19_4_369_0/}
+\bibitem{CMY} A.~Comtet, C.~Monthus and M.~Yor, \emph{Exponential functionals of Brownian motion and disordered systems}, J. Appl. Probab. 35 (1998), no.~2, 255--271.
+\url{https://doi.org/10.1239/jap/1032192845}
+\bibitem{DZ} A.~Dembo and O.~Zeitouni, \emph{Large deviations techniques and applications}, 2nd ed., Springer, 1998; corrected reprint 2010. \url{https://doi.org/10.1007/978-3-642-03311-7}
+\bibitem{FFK} P.~A.~Ferrari, L.~R.~G.~Fontes and Y.~Kohayakawa, \emph{Invariant measures for a two-species asymmetric process}, J. Stat. Phys. 76 (1994), 1153--1177. \href{https://doi.org/10.1007/BF02187059}{doi:10.1007/BF02187059}.
+\bibitem{GR} G.~Gasper and M.~Rahman, \emph{Basic hypergeometric series}, 2nd ed., Cambridge University Press, 2004.
+\url{https://doi.org/10.1017/CBO9780511526251}
+\bibitem{M} J.~B.~Martin, \emph{Stationary distributions of the multi-type ASEP}, Electron. J. Probab. 25 (2020), no.~43, 1--41. \url{https://doi.org/10.1214/20-EJP421}
+\bibitem{MY} H.~Matsumoto and M.~Yor, \emph{Exponential functionals of Brownian motion, I: probability laws at fixed time}, Probab. Surv. 2 (2005), 312--347.
+\url{https://doi.org/10.1214/154957805100000159}
+\bibitem{T} Y.~Tian, \emph{On the convoy of the ASEP speed process}, preprint, 2025. arXiv:2512.19897
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+The table gives for each symbol the section that introduces it and the page of its definition.
+
+{\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.13\linewidth}>{\raggedright\arraybackslash}p{.55\linewidth}ll@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$q$ & rate of the exchanges against the preferred direction & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:q]{p.~\pageref*{def:q}}}\\
+$U_j$ & speed of particle $j$ & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:q]{p.~\pageref*{def:q}}}\\
+$N_n$ & number of convoy members, or of marked times, up to $n$ & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:N]{p.~\pageref*{def:N}}}\\
+$u$ & value of $U_0$ & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:x]{p.~\pageref*{def:x}}}\\
+$x$ & shifted speed $(1+u)/2$ & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:x]{p.~\pageref*{def:x}}}\\
+$c$ & probability $x(1-x)$ of a step up or down & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:x]{p.~\pageref*{def:x}}}\\
+$(a;q)_m$ & $q$-Pochhammer symbol & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:poch]{p.~\pageref*{def:poch}}}\\
+$\lambda_j$ & ratios in the moment formula & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[thm:moments]{p.~\pageref*{thm:moments}}}\\
+$b_{k,j}$ & coefficients in the moment formula & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[thm:moments]{p.~\pageref*{thm:moments}}}\\
+$W$ & standard Brownian motion & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[thm:fixed]{p.~\pageref*{thm:fixed}}}\\
+$S_i$ & the random walk & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:walk]{p.~\pageref*{def:walk}}}\\
+$M_n$ & running maximum of $-S$ & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:walk]{p.~\pageref*{def:walk}}}\\
+$\Phi$ & Jackson's $q$-Bessel series & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[eq:Phi]{p.~\pageref*{eq:Phi}}}\\
+$\nu$ & a distribution on the levels & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[eq:Phi]{p.~\pageref*{eq:Phi}}}\\
+$V$ & limit variable of the difference & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[thm:diff]{p.~\pageref*{thm:diff}}}\\
+$Q$ & variable of law $\nu$ in the limit; also the chain & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[thm:diff]{p.~\pageref*{thm:diff}}}\\
+$B$ & standard Brownian motion & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[thm:window]{p.~\pageref*{thm:window}}}\\
+$Y$ & exponential variable of mean $1$ & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[thm:window]{p.~\pageref*{thm:window}}}\\
+$\Lambda$ & limit of the cumulant generating function & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[nt:ld]{p.~\pageref*{nt:ld}}}\\
+$I$ & rate function & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[nt:ld]{p.~\pageref*{nt:ld}}}\\
+$Q_i$ & level of the chain & \mbox{Section~\ref{sec:chain}} & \mbox{\hyperref[thm:martin]{p.~\pageref*{thm:martin}}}\\
+$\xi_i$ & steps of the walk & \mbox{Section~\ref{sec:chain}} & \mbox{\hyperref[def:xi]{p.~\pageref*{def:xi}}}\\
+$\eta_i$ & uniform variables & \mbox{Section~\ref{sec:chain}} & \mbox{\hyperref[def:xi]{p.~\pageref*{def:xi}}}\\
+$\ell_z$ & product over the members & \mbox{Section~\ref{sec:chain}} & \mbox{\hyperref[def:ell]{p.~\pageref*{def:ell}}}\\
+$h_j$ & weight of a downward step & \mbox{Section~\ref{sec:chain}} & \mbox{\hyperref[def:h]{p.~\pageref*{def:h}}}\\
+$H_n$ & sum of the weights & \mbox{Section~\ref{sec:chain}} & \mbox{\hyperref[def:h]{p.~\pageref*{def:h}}}\\
+$\delta$ & the ratio $(1-q)/q$ & \mbox{Section~\ref{sec:chain}} & \mbox{\hyperref[def:h]{p.~\pageref*{def:h}}}\\
+$X_n$ & the power $q^{-N_n}$ of the count & \mbox{Section~\ref{sec:chain}} & \mbox{\hyperref[def:h]{p.~\pageref*{def:h}}}\\
+$T$ & transfer operator & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:T]{p.~\pageref*{def:T}}}\\
+$\mu$ & symmetrising measure & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:T]{p.~\pageref*{def:T}}}\\
+$f_j$ & powers $q^{ja}$ & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:T]{p.~\pageref*{def:T}}}\\
+$e_j$ & eigenfunctions of $T$ & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:e]{p.~\pageref*{def:e}}}\\
+$D^K_n$ & number of possible marks above level $K$ & \mbox{Section~\ref{sec:fixed}} & \mbox{\hyperref[def:HK]{p.~\pageref*{def:HK}}}\\
+$\varepsilon$ & the logarithmic rate $-\log q$ & \mbox{Section~\ref{sec:fixed}} & \mbox{\hyperref[def:eps]{p.~\pageref*{def:eps}}}\\
+$w_0$ & rescaled initial weight $q^{Q_1}/(1-q)$ & \mbox{Section~\ref{sec:fixed}} & \mbox{\hyperref[def:eps]{p.~\pageref*{def:eps}}}\\
+$\zeta$ & standard Gaussian variable & \mbox{Section~\ref{sec:window}} & \mbox{\hyperref[eq:limitmean]{p.~\pageref*{eq:limitmean}}}\\
+$A$ & half of the exponential functional & \mbox{Section~\ref{sec:window}} & \mbox{\hyperref[def:A]{p.~\pageref*{def:A}}}\\
+$\Theta$ & variable with the arcsine law & \mbox{Section~\ref{sec:window}} & \mbox{\hyperref[def:Theta]{p.~\pageref*{def:Theta}}}\\
+$\tau$ & first time of the minimum & \mbox{Section~\ref{sec:diff}} & \mbox{\hyperref[def:tau]{p.~\pageref*{def:tau}}}\\
+$R^+$, $R^-$ & the walk seen from the minimum, and its limits & \mbox{Section~\ref{sec:diff}} & \mbox{\hyperref[def:R]{p.~\pageref*{def:R}}}\\
+$s_m$ & probability of staying non-negative & \mbox{Section~\ref{sec:diff}} & \mbox{\hyperref[def:s]{p.~\pageref*{def:s}}}\\
+$V_n$ & $a+N_n-M_n$ for the chain started at level $a$ & \mbox{Section~\ref{sec:diff}} & \mbox{\hyperref[def:Wn]{p.~\pageref*{def:Wn}}}\\
+$\beta_k$ & limit constant $1/(\Phi(-q^k)\Phi(-q^{k+1}))$ & \mbox{Section~\ref{sec:diff}} & \mbox{\hyperref[eq:betak]{p.~\pageref*{eq:betak}}}\\
+$\varphi_k$ & values $\Phi(-q^k)$ of the series & \mbox{Section~\ref{sec:diff}} & \mbox{\hyperref[def:phi]{p.~\pageref*{def:phi}}}\\
+$\psi_k$ & second solution of the recursion for $\varphi_k$ & \mbox{Section~\ref{sec:diff}} & \mbox{\hyperref[def:psi]{p.~\pageref*{def:psi}}}\\
+$\sigma_m$ & coefficients in $\psi_k$ & \mbox{Section~\ref{sec:diff}} & \mbox{\hyperref[def:psi]{p.~\pageref*{def:psi}}}\\
+$\Delta_k$ & determinants of the two solutions & \mbox{Section~\ref{sec:diff}} & \mbox{\hyperref[def:psi]{p.~\pageref*{def:psi}}}\\
+$I_0$ & modified Bessel function of order $0$ & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:I0]{p.~\pageref*{def:I0}}}\\
+$X$& limit variable with $\EE e^{-sX}=I_0(2\sqrt s)^{-2}$ & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:X]{p.~\pageref*{def:X}}}\\
+$\Pi_n$ & ratio of $q$-factorials that carries the height $V_n$ & \mbox{Section~\ref{sec:one}} & \mbox{\hyperref[def:Pin]{p.~\pageref*{def:Pin}}}\\
+$P_n$, $r_n$ & product over the downward steps and ratio of $q$-factorials & \mbox{Section~\ref{sec:one}} & \mbox{\hyperref[eq:finite]{p.~\pageref*{eq:finite}}}\\
+$\chi_n$ & rescaled $q^{-V_n}$ & \mbox{Section~\ref{sec:one}} & \mbox{\hyperref[def:chi]{p.~\pageref*{def:chi}}}\\
+$\Sigma_n$ & rescaled sum over the downward steps & \mbox{Section~\ref{sec:one}} & \mbox{\hyperref[def:chi]{p.~\pageref*{def:chi}}}\\
+$t_0$, $L$ & time horizon and the matching number of steps & \mbox{Section~\ref{sec:one}} & \mbox{\hyperref[def:Tb]{p.~\pageref*{def:Tb}}}\\
+$\mathcal R$ & Bessel process of dimension $3$ from $0$ & \mbox{Section~\ref{sec:one}} & \mbox{\hyperref[def:rho]{p.~\pageref*{def:rho}}}\\
+$\mathcal I$ & the integral $\int_0^\infty e^{-\mathcal R_t}\,dt$ & \mbox{Section~\ref{sec:one}} & \mbox{\hyperref[def:kap]{p.~\pageref*{def:kap}}}\\
+$K_0$, $I_1$, $K_1$ & second solution of the equation of $I_0$, and derivatives & \mbox{Section~\ref{sec:one}} & \mbox{\hyperref[def:K0]{p.~\pageref*{def:K0}}}\\
+\end{longtable}}
+
+\end{document}

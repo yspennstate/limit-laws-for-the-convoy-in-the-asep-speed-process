@@ -1,0 +1,977 @@
+{
+ "labels": {
+  "def:A": [
+   "7.1",
+   "20",
+   "section*.28"
+  ],
+  "def:HK": [
+   "4",
+   "8",
+   "section*.14"
+  ],
+  "def:I0": [
+   "1.5",
+   "4",
+   "section*.7"
+  ],
+  "def:K0": [
+   "6",
+   "19",
+   "section*.27"
+  ],
+  "def:N": [
+   "1",
+   "1",
+   "section*.2"
+  ],
+  "def:Pin": [
+   "6",
+   "17",
+   "section*.22"
+  ],
+  "def:R": [
+   "5",
+   "12",
+   "section*.17"
+  ],
+  "def:T": [
+   "3",
+   "7",
+   "section*.12"
+  ],
+  "def:Tb": [
+   "6",
+   "18",
+   "section*.24"
+  ],
+  "def:Theta": [
+   "7.1",
+   "20",
+   "section*.29"
+  ],
+  "def:Wn": [
+   "5",
+   "14",
+   "section*.19"
+  ],
+  "def:X": [
+   "1.5",
+   "4",
+   "section*.6"
+  ],
+  "def:chi": [
+   "6",
+   "17",
+   "section*.23"
+  ],
+  "def:e": [
+   "3",
+   "7",
+   "section*.13"
+  ],
+  "def:ell": [
+   "2",
+   "5",
+   "section*.10"
+  ],
+  "def:eps": [
+   "4",
+   "9",
+   "section*.15"
+  ],
+  "def:h": [
+   "2",
+   "6",
+   "section*.11"
+  ],
+  "def:kap": [
+   "6",
+   "19",
+   "section*.26"
+  ],
+  "def:phi": [
+   "5",
+   "15",
+   "section*.20"
+  ],
+  "def:poch": [
+   "1",
+   "2",
+   "section*.4"
+  ],
+  "def:psi": [
+   "5",
+   "15",
+   "section*.21"
+  ],
+  "def:q": [
+   "1",
+   "1",
+   "section*.1"
+  ],
+  "def:rho": [
+   "6",
+   "18",
+   "section*.25"
+  ],
+  "def:s": [
+   "5",
+   "12",
+   "section*.18"
+  ],
+  "def:tau": [
+   "5",
+   "12",
+   "section*.16"
+  ],
+  "def:walk": [
+   "1",
+   "3",
+   "section*.5"
+  ],
+  "def:x": [
+   "1",
+   "1",
+   "section*.3"
+  ],
+  "def:xi": [
+   "2",
+   "5",
+   "section*.9"
+  ],
+  "eq:Phi": [
+   "1.2",
+   "3",
+   "equation.1.2"
+  ],
+  "eq:betak": [
+   "5.6",
+   "14",
+   "equation.5.6"
+  ],
+  "eq:finite": [
+   "6.1",
+   "17",
+   "equation.6.1"
+  ],
+  "eq:limitmean": [
+   "7.1",
+   "20",
+   "equation.7.1"
+  ],
+  "nt:ld": [
+   "1.7",
+   "5",
+   "section*.8"
+  ],
+  "sec:chain": [
+   "2",
+   "5",
+   "section.2"
+  ],
+  "sec:diff": [
+   "5",
+   "12",
+   "section.5"
+  ],
+  "sec:fixed": [
+   "4",
+   "8",
+   "section.4"
+  ],
+  "sec:intro": [
+   "1",
+   "1",
+   "section.1"
+  ],
+  "sec:moments": [
+   "3",
+   "7",
+   "section.3"
+  ],
+  "sec:one": [
+   "6",
+   "15",
+   "section.6"
+  ],
+  "sec:window": [
+   "7",
+   "19",
+   "section.7"
+  ],
+  "thm:diff": [
+   "1.3",
+   "3",
+   "theorem.1.3"
+  ],
+  "thm:fixed": [
+   "1.2",
+   "2",
+   "theorem.1.2"
+  ],
+  "thm:martin": [
+   "2.1",
+   "5",
+   "theorem.2.1"
+  ],
+  "thm:moments": [
+   "1.1",
+   "2",
+   "theorem.1.1"
+  ],
+  "thm:window": [
+   "1.6",
+   "4",
+   "theorem.1.6"
+  ]
+ },
+ "pdf": "3ce5a4dca2c69b216c511571cbcae4b8b12b3a2d1a18a2878696033e850b7cf4",
+ "review": {
+  "items": {
+   "64:F@sec:diff": {
+    "reason": "Local rescaled expectation inside the same proof.",
+    "row": 0
+   },
+   "64:G@sec:diff": {
+    "reason": "Local rescaled expectation for the second walk.",
+    "row": 0
+   },
+   "64:K@sec:fixed": {
+    "reason": "Count above a level and its level, an instance of the notation in this row.",
+    "row": 33
+   },
+   "64:\\theta@sec:intro": {
+    "reason": "Argument of the cumulant limit, an instance of the notation in this row.",
+    "row": 19
+   },
+   "64:\\vartheta@sec:one": {
+    "reason": "Local test function or auxiliary function and its derivatives used only near the place where it appears.",
+    "row": 0
+   },
+   "64:d@sec:moments": {
+    "reason": "Local difference of two integers used inside one proof.",
+    "row": 0
+   },
+   "64:g@sec:diff": {
+    "reason": "Local expectation of a product inside one proof.",
+    "row": 0
+   },
+   "64:h@sec:ld": {
+    "reason": "Local integer height used in one construction.",
+    "row": 0
+   },
+   "64:i@sec:fixed": {
+    "reason": "Local integer index of a sum, product or time used only near the place where it appears.",
+    "row": 0
+   },
+   "64:k@sec:intro": {
+    "reason": "Integer order of the moment, fixed in the theorem statement.",
+    "row": 0
+   },
+   "64:p@sec:ld": {
+    "reason": "Local Holder exponent used only near the place where it appears.",
+    "row": 0
+   },
+   "64:s@sec:window": {
+    "reason": "Local real parameter of the weak asymmetry limit used only near the place where it appears.",
+    "row": 0
+   },
+   "64:t@sec:fixed": {
+    "reason": "Time fraction between zero and one, used locally.",
+    "row": 0
+   },
+   "64:y@sec:one": {
+    "reason": "Local level or threshold variable used only near the place where it appears.",
+    "row": 0
+   },
+   "64:z@sec:chain": {
+    "reason": "Variable of the product over members, an instance of the notation in this row.",
+    "row": 24
+   },
+   "64:z@sec:diff": {
+    "reason": "Value of the product variable chosen in this section.",
+    "row": 0
+   },
+   "66:Q_1@sec:chain": {
+    "reason": "Level of the chain, an instance of the notation in this row.",
+    "row": 21
+   },
+   "66:Q_{i+1}@sec:chain": {
+    "reason": "Level of the chain, an instance of the notation in this row.",
+    "row": 21
+   },
+   "66:S_n@sec:chain": {
+    "reason": "Partial sum of the steps listed in this row.",
+    "row": 22
+   },
+   "66:U_0@sec:intro": {
+    "reason": "Speed of one particle, an instance of the notation in this row.",
+    "row": 2
+   },
+   "66:\\eta_1@sec:chain": {
+    "reason": "Uniform variable of the construction, an instance of the notation in this row.",
+    "row": 23
+   },
+   "66:\\xi_1@sec:chain": {
+    "reason": "Step of the walk, an instance of the notation in this row.",
+    "row": 22
+   },
+   "66:a_n@sec:fixed": {
+    "reason": "Local sequence equal to the rate in this row times root n.",
+    "row": 34
+   },
+   "66:f_1@sec:moments": {
+    "reason": "Power function or generic function, an instance of the notation in this row.",
+    "row": 31
+   },
+   "66:f_m@sec:moments": {
+    "reason": "Power function or generic function, an instance of the notation in this row.",
+    "row": 31
+   },
+   "70:B_s": {
+    "reason": "Brownian motion at a time, an instance of the notation in this row.",
+    "row": 17
+   },
+   "70:C": {
+    "reason": "Local constant in a bound used only near the place where it appears.",
+    "row": 0
+   },
+   "70:C'": {
+    "reason": "Local constant in a bound used only near the place where it appears.",
+    "row": 0
+   },
+   "70:C''": {
+    "reason": "Local constant in a bound used only near the place where it appears.",
+    "row": 0
+   },
+   "70:C_1": {
+    "reason": "Local constant in a bound used only near the place where it appears.",
+    "row": 0
+   },
+   "70:C_w": {
+    "reason": "Local constant in a bound used only near the place where it appears.",
+    "row": 0
+   },
+   "70:C_{w+1}": {
+    "reason": "Local constant in a bound used only near the place where it appears.",
+    "row": 0
+   },
+   "70:D^K_i": {
+    "reason": "Count of possible marks above a level up to a time, an instance of the notation in this row.",
+    "row": 33
+   },
+   "70:D^h_n": {
+    "reason": "Count above a level and its level, an instance of the notation in this row.",
+    "row": 33
+   },
+   "70:H_m": {
+    "reason": "Sum of the weights, an instance of the notation in this row.",
+    "row": 26
+   },
+   "70:H_n^2": {
+    "reason": "Sum of the weights, an instance of the notation in this row.",
+    "row": 26
+   },
+   "70:J^{(2)}_0": {
+    "reason": "Standard modified Bessel function and Jackson Bessel function with its usual mathematical meaning.",
+    "row": 0
+   },
+   "70:M_i": {
+    "reason": "The value at time i of the running maximum M_n, which has its own row in the table.",
+    "row": 0
+   },
+   "70:M_m": {
+    "reason": "Running maximum of the walk, an instance of the notation in this row.",
+    "row": 12
+   },
+   "70:M_{\\lfloornt\\rfloor}": {
+    "reason": "Running maximum of the walk at a scaled time, an instance of the notation in this row.",
+    "row": 12
+   },
+   "70:N": {
+    "reason": "Count of members or marked times, an instance of the notation in this row.",
+    "row": 3
+   },
+   "70:N_i": {
+    "reason": "Count of members or marked times, an instance of the notation in this row.",
+    "row": 3
+   },
+   "70:N_m": {
+    "reason": "Count of members or marked times, an instance of the notation in this row.",
+    "row": 3
+   },
+   "70:N_{\\lfloornt\\rfloor}": {
+    "reason": "Count of members or marked times, an instance of the notation in this row.",
+    "row": 3
+   },
+   "70:N_{n-1}": {
+    "reason": "Count of members or marked times, an instance of the notation in this row.",
+    "row": 3
+   },
+   "70:O": {
+    "reason": "Standard number system, normal law or order symbol with its usual mathematical meaning.",
+    "row": 0
+   },
+   "70:R'_l": {
+    "reason": "Copy of the conditioned walk started at zero, an instance of the notation in this row.",
+    "row": 40
+   },
+   "70:R_l": {
+    "reason": "Conditioned walk and its values, an instance of the notation in this row.",
+    "row": 40
+   },
+   "70:S": {
+    "reason": "Random walk at a time, an instance of the notation in this row.",
+    "row": 11
+   },
+   "70:S_\\tau": {
+    "reason": "Random walk at a time, an instance of the notation in this row.",
+    "row": 11
+   },
+   "70:S_j": {
+    "reason": "Random walk at a time, an instance of the notation in this row.",
+    "row": 11
+   },
+   "70:S_l": {
+    "reason": "Random walk at a time, an instance of the notation in this row.",
+    "row": 11
+   },
+   "70:S_m": {
+    "reason": "Random walk at a time, an instance of the notation in this row.",
+    "row": 11
+   },
+   "70:S_{j-1}": {
+    "reason": "Random walk at a time, an instance of the notation in this row.",
+    "row": 11
+   },
+   "70:S_{n-1}": {
+    "reason": "Random walk at a time, an instance of the notation in this row.",
+    "row": 11
+   },
+   "70:T^n": {
+    "reason": "Power of the transfer operator, an instance of the notation in this row.",
+    "row": 29
+   },
+   "70:U_1": {
+    "reason": "Speed of one particle, an instance of the notation in this row.",
+    "row": 2
+   },
+   "70:\\EE": {
+    "reason": "Standard symbol for expectation, probability, variance or indicator with its usual mathematical meaning.",
+    "row": 0
+   },
+   "70:\\PP": {
+    "reason": "Standard symbol for expectation, probability, variance or indicator with its usual mathematical meaning.",
+    "row": 0
+   },
+   "70:\\alpha_j": {
+    "reason": "Local expansion coefficient inside the moment proof used only near the place where it appears.",
+    "row": 0
+   },
+   "70:\\barq": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:\\beta_{j,m}": {
+    "reason": "Local expansion coefficient inside the moment proof used only near the place where it appears.",
+    "row": 0
+   },
+   "70:\\delta^2": {
+    "reason": "Power of the ratio delta, an instance of the notation in this row.",
+    "row": 27
+   },
+   "70:\\delta^3": {
+    "reason": "Power of the ratio delta, an instance of the notation in this row.",
+    "row": 27
+   },
+   "70:\\eta": {
+    "reason": "Uniform variable of the construction, an instance of the notation in this row.",
+    "row": 23
+   },
+   "70:\\gamma": {
+    "reason": "Local real parameter of the weak asymmetry limit used only near the place where it appears.",
+    "row": 0
+   },
+   "70:\\gamma^2": {
+    "reason": "Local real parameter of the weak asymmetry limit used only near the place where it appears.",
+    "row": 0
+   },
+   "70:\\gamma^{-1}": {
+    "reason": "Local real parameter of the weak asymmetry limit used only near the place where it appears.",
+    "row": 0
+   },
+   "70:\\kappa": {
+    "reason": "Local constant in a bound used only near the place where it appears.",
+    "row": 0
+   },
+   "70:\\kappa_{1,j}": {
+    "reason": "Local expansion coefficient inside the moment proof used only near the place where it appears.",
+    "row": 0
+   },
+   "70:\\kappa_{j,j}": {
+    "reason": "Local expansion coefficient inside the moment proof used only near the place where it appears.",
+    "row": 0
+   },
+   "70:\\kappa_{m+1,j}": {
+    "reason": "Local expansion coefficient inside the moment proof used only near the place where it appears.",
+    "row": 0
+   },
+   "70:\\kappa_{m,j}": {
+    "reason": "Local expansion coefficient inside the moment proof used only near the place where it appears.",
+    "row": 0
+   },
+   "70:\\lambda_j^n": {
+    "reason": "Ratio of the moment formula, an instance of the notation in this row.",
+    "row": 8
+   },
+   "70:\\lambda_m": {
+    "reason": "Ratio of the moment formula, an instance of the notation in this row.",
+    "row": 8
+   },
+   "70:\\mathbbE": {
+    "reason": "The usual expectation symbol, written without its macro in one figure caption.",
+    "row": 0
+   },
+   "70:\\mathbbR": {
+    "reason": "Standard number system, normal law or order symbol with its usual mathematical meaning.",
+    "row": 0
+   },
+   "70:\\mathbbZ": {
+    "reason": "Standard number system, normal law or order symbol with its usual mathematical meaning.",
+    "row": 0
+   },
+   "70:\\mathcalN": {
+    "reason": "Standard number system, normal law or order symbol with its usual mathematical meaning.",
+    "row": 0
+   },
+   "70:\\mathcalR_t": {
+    "reason": "Bessel process at a time, an instance of the notation in this row.",
+    "row": 55
+   },
+   "70:\\mathcalR_{2ct}": {
+    "reason": "Bessel process at a time, an instance of the notation in this row.",
+    "row": 55
+   },
+   "70:\\omega": {
+    "reason": "Local step count, threshold fraction or index of one part of a proof used only near the place where it appears.",
+    "row": 0
+   },
+   "70:\\one": {
+    "reason": "Standard symbol for expectation, probability, variance or indicator with its usual mathematical meaning.",
+    "row": 0
+   },
+   "70:\\operatorname{Var}": {
+    "reason": "Standard symbol for expectation, probability, variance or indicator with its usual mathematical meaning.",
+    "row": 0
+   },
+   "70:\\operatorname{arsinh}": {
+    "reason": "Standard inverse hyperbolic function with its usual mathematical meaning.",
+    "row": 0
+   },
+   "70:\\operatorname{artanh}": {
+    "reason": "The standard inverse hyperbolic tangent in the formula for the rate function.",
+    "row": 0
+   },
+   "70:\\pi": {
+    "reason": "Standard circle constant with its usual mathematical meaning.",
+    "row": 0
+   },
+   "70:\\psi": {
+    "reason": "Second solution at one index, an instance of the notation in this row.",
+    "row": 45
+   },
+   "70:\\psi_0": {
+    "reason": "Second solution at one index, an instance of the notation in this row.",
+    "row": 45
+   },
+   "70:\\psi_{k+1}": {
+    "reason": "Second solution at one index, an instance of the notation in this row.",
+    "row": 45
+   },
+   "70:\\rho_j": {
+    "reason": "Local expansion coefficient inside the moment proof used only near the place where it appears.",
+    "row": 0
+   },
+   "70:\\tau_n": {
+    "reason": "Time of the minimum, an instance of the notation in this row.",
+    "row": 39
+   },
+   "70:\\varepsilon^2": {
+    "reason": "Power of the rate or of minus its logarithm, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:\\varphi_0": {
+    "reason": "Value of the series at one point, an instance of the notation in this row.",
+    "row": 44
+   },
+   "70:\\varphi_{k+1}": {
+    "reason": "Value of the series at one point, an instance of the notation in this row.",
+    "row": 44
+   },
+   "70:\\varrho": {
+    "reason": "Local small positive number of one proof used only near the place where it appears.",
+    "row": 0
+   },
+   "70:\\xi": {
+    "reason": "Step of the walk, an instance of the notation in this row.",
+    "row": 22
+   },
+   "70:\\xi_j": {
+    "reason": "Step of the walk, an instance of the notation in this row.",
+    "row": 22
+   },
+   "70:\\xi_n": {
+    "reason": "Step of the walk, an instance of the notation in this row.",
+    "row": 22
+   },
+   "70:e": {
+    "reason": "Standard number system, normal law or order symbol with its usual mathematical meaning.",
+    "row": 0
+   },
+   "70:e^{-\\gamma/\\sqrtn}": {
+    "reason": "Rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:e^{-r}": {
+    "reason": "Standard exponential of a real variable with its usual mathematical meaning.",
+    "row": 0
+   },
+   "70:e^{-sX}": {
+    "reason": "Exponential of the limit variable, an instance of the notation in this row.",
+    "row": 49
+   },
+   "70:e^{-s\\chi_n}": {
+    "reason": "Exponential of the rescaled variable, an instance of the notation in this row.",
+    "row": 52
+   },
+   "70:e^{-s\\mathcalI/2}": {
+    "reason": "Exponential of the integral, an instance of the notation in this row.",
+    "row": 56
+   },
+   "70:e^{\\sqrt2B_r}": {
+    "reason": "Brownian motion at a time, an instance of the notation in this row.",
+    "row": 17
+   },
+   "70:e^{\\sqrt2B_s}": {
+    "reason": "Brownian motion at a time, an instance of the notation in this row.",
+    "row": 17
+   },
+   "70:e^{\\thetaN_n}": {
+    "reason": "Count of members or marked times, an instance of the notation in this row.",
+    "row": 3
+   },
+   "70:e^{\\varepsilonN_n}": {
+    "reason": "Count of members or marked times, an instance of the notation in this row.",
+    "row": 3
+   },
+   "70:e^{p\\thetaM_n}": {
+    "reason": "Running maximum of the walk, an instance of the notation in this row.",
+    "row": 12
+   },
+   "70:f": {
+    "reason": "Power function or generic function, an instance of the notation in this row.",
+    "row": 31
+   },
+   "70:f'": {
+    "reason": "Local test function or auxiliary function and its derivatives used only near the place where it appears.",
+    "row": 0
+   },
+   "70:g'": {
+    "reason": "Local test function or auxiliary function and its derivatives used only near the place where it appears.",
+    "row": 0
+   },
+   "70:g''": {
+    "reason": "Local test function or auxiliary function and its derivatives used only near the place where it appears.",
+    "row": 0
+   },
+   "70:h_j^2": {
+    "reason": "Weight of a downward step, an instance of the notation in this row.",
+    "row": 25
+   },
+   "70:i'": {
+    "reason": "Local integer index of a sum, product or time used only near the place where it appears.",
+    "row": 0
+   },
+   "70:j": {
+    "reason": "Local integer index of a sum, product or time used only near the place where it appears.",
+    "row": 0
+   },
+   "70:k_n": {
+    "reason": "Local step count, threshold fraction or index of one part of a proof used only near the place where it appears.",
+    "row": 0
+   },
+   "70:l": {
+    "reason": "Conditioned walk and its values, an instance of the notation in this row.",
+    "row": 40
+   },
+   "70:m^2": {
+    "reason": "Local integer index of a sum, product or time used only near the place where it appears.",
+    "row": 0
+   },
+   "70:m_n": {
+    "reason": "Local step count, threshold fraction or index of one part of a proof used only near the place where it appears.",
+    "row": 0
+   },
+   "70:n": {
+    "reason": "Local integer index of a sum, product or time used only near the place where it appears.",
+    "row": 0
+   },
+   "70:n^{-1/2}": {
+    "reason": "Local integer index of a sum, product or time used only near the place where it appears.",
+    "row": 0
+   },
+   "70:n^{-1}": {
+    "reason": "Local integer index of a sum, product or time used only near the place where it appears.",
+    "row": 0
+   },
+   "70:n^{-2}": {
+    "reason": "Local integer index of a sum, product or time used only near the place where it appears.",
+    "row": 0
+   },
+   "70:n^{3/4}": {
+    "reason": "Local integer index of a sum, product or time used only near the place where it appears.",
+    "row": 0
+   },
+   "70:n^{p/2}": {
+    "reason": "Local integer index of a sum, product or time used only near the place where it appears.",
+    "row": 0
+   },
+   "70:o": {
+    "reason": "Standard number system, normal law or order symbol with its usual mathematical meaning.",
+    "row": 0
+   },
+   "70:p'": {
+    "reason": "Local Holder exponent used only near the place where it appears.",
+    "row": 0
+   },
+   "70:p^{-1}": {
+    "reason": "Local integer index of a sum, product or time used only near the place where it appears.",
+    "row": 0
+   },
+   "70:p_v": {
+    "reason": "Limit law of the shifted variable, an instance of the notation in this row.",
+    "row": 42
+   },
+   "70:q^1": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^2": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^3": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^K": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^a": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^i": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^j": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^k": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^m": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^r": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^w": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{-(N_n-M_n)}": {
+    "reason": "Count of members or marked times, an instance of the notation in this row.",
+    "row": 3
+   },
+   "70:q^{-1}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{-N_m}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{-N_n}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{-V_n}": {
+    "reason": "Limit law of the shifted variable, an instance of the notation in this row.",
+    "row": 42
+   },
+   "70:q^{-V}": {
+    "reason": "Count of members or marked times, an instance of the notation in this row.",
+    "row": 3
+   },
+   "70:q^{-d}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{-i}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{-j/2}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{-j}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{-kN_n}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{-k}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{-m}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{2j+1}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{M_n}": {
+    "reason": "Power of the rate or of minus its logarithm, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{Q_1}": {
+    "reason": "Level of the chain, an instance of the notation in this row.",
+    "row": 21
+   },
+   "70:q^{R^+_l}": {
+    "reason": "Power of the rate or of minus its logarithm, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{R^-_l}": {
+    "reason": "Power of the rate or of minus its logarithm, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{R_l}": {
+    "reason": "Conditioned walk and its values, an instance of the notation in this row.",
+    "row": 40
+   },
+   "70:q^{j+1}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{j+m}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{j/2}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{ja}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{k+1}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{k+M_n-Q_1}": {
+    "reason": "Power of the rate or of minus its logarithm, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{k-i}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{m+1}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{m^2}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{mw}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q^{w+1}": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q_n": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:q_n^K": {
+    "reason": "Power of the rate or a rate depending on n, an instance of the notation in this row.",
+    "row": 1
+   },
+   "70:r": {
+    "reason": "Local integer index of a sum, product or time used only near the place where it appears.",
+    "row": 0
+   },
+   "70:s_{m-L}": {
+    "reason": "Probability of staying non-negative, an instance of the notation in this row.",
+    "row": 41
+   },
+   "70:t^k": {
+    "reason": "Local formal variable of a generating series used only near the place where it appears.",
+    "row": 0
+   },
+   "70:t^v": {
+    "reason": "Local formal variable of a generating series used only near the place where it appears.",
+    "row": 0
+   },
+   "70:u'": {
+    "reason": "a second value of the speed used only in the last open question",
+    "row": 0
+   },
+   "70:v": {
+    "reason": "Local integer index of a sum, product or time used only near the place where it appears.",
+    "row": 0
+   },
+   "70:v^2": {
+    "reason": "The square of the speed variable v in the formula for the rate function.",
+    "row": 0
+   },
+   "70:w": {
+    "reason": "Conditioned walk and its values, an instance of the notation in this row.",
+    "row": 40
+   },
+   "70:z^2": {
+    "reason": "Variable of the product over members, an instance of the notation in this row.",
+    "row": 24
+   },
+   "70:z^m": {
+    "reason": "Local formal variable of a generating series used only near the place where it appears.",
+    "row": 0
+   },
+   "70:z^{N_n}": {
+    "reason": "Count of members or marked times, an instance of the notation in this row.",
+    "row": 3
+   }
+  },
+  "source": "c297ca23e2c3ae8e2c18faea77785f90cb9325d73cc8fc93fa468e9d224495de"
+ },
+ "source": "c297ca23e2c3ae8e2c18faea77785f90cb9325d73cc8fc93fa468e9d224495de",
+ "version": "1.0"
+}

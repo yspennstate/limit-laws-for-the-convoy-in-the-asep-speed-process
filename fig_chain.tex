@@ -1,0 +1,15 @@
+\begin{tikzpicture}
+\node[draw,circle,minimum size=9mm,inner sep=0pt] (n0) at (0,0) {\small $0$};
+\node[draw,circle,minimum size=9mm,inner sep=0pt] (n20) at (2,0) {\small $1$};
+\node[draw,circle,minimum size=9mm,inner sep=0pt] (n52) at (5.2,0) {\small $a-1$};
+\node[draw,circle,minimum size=9mm,inner sep=0pt] (n78) at (7.8,0) {\small $a$};
+\node[draw,circle,minimum size=9mm,inner sep=0pt] (n104) at (10.4,0) {\small $a+1$};
+\node at (3.6,0) {$\cdots$};\node at (12,0) {$\cdots$};
+\draw[->,thick] (n78) to[bend left=30] node[above] {\small $c$} (n104);
+\draw[->,thick] (n78) to[bend left=30] node[below] {\small $c\,(1-q^a)$} (n52);
+\draw[->,thick] (n78) to[out=120,in=60,looseness=7] node[above] {\small $c\,q^a$, mark} (n78);
+\draw[->] (n78) to[out=240,in=300,looseness=7] node[below] {\small $1-2c$} (n78);
+\draw[->,thick] (n0) to[bend left=30] node[above] {\small $c$} (n20);
+\draw[->,thick] (n0) to[out=120,in=60,looseness=7] node[above] {\small $c$, mark} (n0);
+\draw[->] (n0) to[out=240,in=300,looseness=7] node[below] {\small $1-2c$} (n0);
+\end{tikzpicture}%

@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\draw[->,thick] (0,0) -- (13.2,0) node[right] {$1-q$};
+\draw[thick] (1.2,0.12) -- (1.2,-0.12) node[below] {\small $n^{-1}$};
+\draw[thick] (6.0,0.12) -- (6.0,-0.12) node[below] {\small $n^{-1/2}$};
+\draw[thick] (12.4,0.12) -- (12.4,-0.12) node[below] {\small fixed};
+\node[above,align=center] at (3.6,0.25) {\small $N_n\approx(1-q)\,n$\\\small limit $cYt$\\\small \cref{thm:window}(b)};
+\node[above,align=center] at (6.0,1.95) {\small $-\sqrt n\log q\to\gamma$: $N_n\approx\sqrt n$\\\small limit $\gamma^{-1}\log(1+Y\int e^{\sqrt2B_s}ds)$\\\small \cref{thm:window}(a)};
+\draw[->] (6.0,1.9) -- (6.0,0.2);
+\node[above,align=center] at (9.4,0.25) {\small $N_n\approx\sqrt n$\\\small limit $\sqrt{2c}\,\max W$\\\small \cref{thm:fixed}};
+\node[below,align=center] at (9.1,-0.75) {\small $N_n-M_n\approx(1-q)^{-1}$\\\small limit $\log(XY)$, \cref{thm:one}};
+\node[below,align=center] at (12.6,-0.75) {\small $N_n-M_n\approx1$\\\small limit $V-Q$\\\small \cref{thm:diff}};
+\end{tikzpicture}%
